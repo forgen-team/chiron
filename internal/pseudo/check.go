@@ -66,9 +66,10 @@ func Gate(findings []Finding) error {
 func check(text string, m *matcher, exceptions []string) []Finding {
 	skip := exceptionKeys(exceptions)
 	var out []Finding
+	ctx := []rune(text)
 	eachPlain(text, func(seg string) {
 		src := []rune(seg)
-		for _, x := range m.findAll(src) {
+		for _, x := range m.findAll(src, ctx) {
 			f := Finding{Kind: FindingDictLeak, Text: string(src[x.start:x.end]), Token: x.token}
 			if x.glued {
 				if skip[normKey(f.Text)] {

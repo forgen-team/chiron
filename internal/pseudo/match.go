@@ -77,7 +77,10 @@ func newMatcher(entries []Entry) (*matcher, error) {
 // surfaces are matched; ordinary words are never added on their own.
 // findAll returns non-overlapping leftmost-longest matches in src, including
 // glued ones (see match) so the caller can never treat "not replaced" as clean.
-func (m *matcher) findAll(src []rune) []match {
+// A surface glued to the rune before it is judged by wordVerdict first
+// (notname.go): "전송이" is the word "전송" + '이', not a surname + "송이".
+// ctx is the whole text src was cut from, for that judgment.
+func (m *matcher) findAll(src, ctx []rune) []match {
 	n := normalize(src)
 	var out []match
 	lastEnd := 0
@@ -89,12 +92,22 @@ func (m *matcher) findAll(src []rune) []match {
 		}
 		end := i + len(ce.pat)
 		x := match{start: n.orig[i], end: n.orig[end-1] + 1, token: ce.token}
-		switch {
-		case boundaryBefore(n, i):
-		case surnameBefore(src, n, i, lastEnd):
-			x.start, x.joined = x.start-1, true
-		default:
-			x.start, x.glued = x.start-1, true
+		if !boundaryBefore(n, i) {
+			v := verdictName
+			if x.start-1 >= lastEnd {
+				v = wordVerdict(src, x.start, x.end, ctx)
+			}
+			switch {
+			case v == verdictWord:
+				i = end
+				continue
+			case v == verdictUnsure:
+				x.start, x.glued = x.start-1, true
+			case surnameBefore(src, n, i, lastEnd):
+				x.start, x.joined = x.start-1, true
+			default:
+				x.start, x.glued = x.start-1, true
+			}
 		}
 		out = append(out, x)
 		lastEnd = x.end
@@ -124,6 +137,7 @@ func (m *matcher) matchAt(n normText, i int) (compiledEntry, bool) {
 // surnames: [추정] 흔한 한국 성씨 1자. 사전에 이름만("지은") 있을 때 바로 앞에 붙은
 // 성("박지은")은 같은 사람의 성+이름일 가능성이 높아 함께 치환한다. 다른 사람일 수도
 // 있어서 Finding(surname_joined)으로 남긴다. 성씨가 아닌 글자가 붙으면 보류한다.
+// 성씨 글자라도 "낱말 + 조사"로 읽히면("전송"+"이") 먼저 wordVerdict 가 거른다(notname.go).
 var surnames = toSet(strings.Split("김 이 박 최 정 강 조 윤 장 임 한 오 서 신 권 황 안 송 류 전 홍 고 문 양 손 배 백 허 유 남 심 노 하 곽 성 차 주 우 구 민 진 나 지 엄 채 원 천 방 공 현 함 변 염 여 추 도 소 석 선 설 마 길 연 위 표 명 기 반 왕 금 옥 육 인 맹 제 모 탁 국 어 은 편 용", " ")...)
 
 // surnameBefore: the source rune right before the match is a surname syllable
@@ -171,12 +185,13 @@ func boundaryAfter(n normText, e int) bool {
 
 // replace substitutes every non-glued match in seg, records the tokens used,
 // and reports surname joins. Particles stay after the token ("지은이가" → "⟦P3⟧이가").
-func (m *matcher) replace(seg string, used map[string]bool) (string, []Finding) {
+// ctx is the whole text seg was cut from (see findAll).
+func (m *matcher) replace(seg string, ctx []rune, used map[string]bool) (string, []Finding) {
 	src := []rune(seg)
 	var b strings.Builder
 	var joins []Finding
 	last := 0
-	for _, x := range m.findAll(src) {
+	for _, x := range m.findAll(src, ctx) {
 		if x.glued {
 			continue
 		}

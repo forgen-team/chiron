@@ -138,8 +138,10 @@ func explains(span, token string, m *matcher) bool {
 	if span == token {
 		return true
 	}
-	out := mapPlain(removePatterns(span), func(seg string) string {
-		replaced, _ := m.replace(seg, map[string]bool{})
+	plain := removePatterns(span)
+	ctx := []rune(plain)
+	out := mapPlain(plain, func(seg string) string {
+		replaced, _ := m.replace(seg, ctx, map[string]bool{})
 		return replaced
 	})
 	return out == token

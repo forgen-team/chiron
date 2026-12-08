@@ -2,6 +2,11 @@
 
 All notable changes to chiron are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow the `v*` tags. chiron is pre-1.0: anything may change between minor versions.
 
+## 0.4.4 — 2026-12-08
+
+### Fixed
+- Pseudonymization no longer reads a word followed by a particle (for example 전송 + 이) as a family name plus a registered given name, so such words are no longer replaced or flagged as the same person. A title or a name-only particle after the name still links it as before.
+
 ## 0.4.3 — 2026-12-08
 
 ### Fixed

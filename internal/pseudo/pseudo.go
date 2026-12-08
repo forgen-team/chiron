@@ -128,8 +128,9 @@ func Pseudonymize(text string, d Dict) (Result, error) {
 	out := removePatterns(prepare(text))
 	used := map[string]bool{}
 	var joins []Finding
+	ctx := []rune(out)
 	out = mapPlain(out, func(seg string) string {
-		replaced, j := m.replace(seg, used)
+		replaced, j := m.replace(seg, ctx, used)
 		joins = append(joins, j...)
 		return replaced
 	})
