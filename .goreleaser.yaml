@@ -1,0 +1,83 @@
+# GoReleaser configuration (v2) for chiron release archives and a Homebrew cask.
+#
+# This is a template: nothing is published from it yet.
+#   - `make snapshot` builds every archive into dist/ locally (no tag, no upload).
+#   - The GitHub release is a draft, and the Homebrew cask is written to
+#     dist/homebrew/ only (skip_upload) until a tap repository exists.
+#
+# The archives match `make release`: chiron-v<version>-<os>-<arch>.tar.gz for
+# darwin and linux, amd64 and arm64 (the names the public release and the
+# Homebrew cask use), each with README, README.ko, USE-POLICY (en, ko) and LICENSE.
+# The public build has no build tags (no Witems app mode).
+version: 2
+
+project_name: chiron
+
+before:
+  hooks:
+    # The web UI is embedded into the binary (internal/webui/dist).
+    - make web
+
+builds:
+  - id: chiron
+    main: ./cmd/chiron
+    binary: chiron
+    env:
+      - CGO_ENABLED=0 # pure Go SQLite (modernc), so every target cross-compiles
+    goos: [darwin, linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: chiron
+    formats: [tar.gz]
+    name_template: "{{ .ProjectName }}-v{{ .Version }}-{{ .Os }}-{{ .Arch }}"
+    wrap_in_directory: true
+    files:
+      - README.md
+      - README.ko.md
+      - USE-POLICY.md
+      - USE-POLICY.ko.md
+      - LICENSE
+
+checksum:
+  name_template: checksums.txt
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-snapshot"
+
+changelog:
+  disable: true # release notes come from CHANGELOG.md
+
+release:
+  draft: true
+  prerelease: auto
+
+homebrew_casks:
+  - name: chiron
+    ids: [chiron]
+    binaries: [chiron]
+    description: Private notebook for a team lead to understand teammates from evidence, prepare 1:1s and rehearse conversations
+    homepage: '{{ envOrDefault "CHIRON_HOMEPAGE" "https://github.com/forgen-team/chiron" }}'
+    directory: Casks
+    # Until a tap repository exists the cask is only written to dist/homebrew.
+    skip_upload: true
+    repository:
+      owner: '{{ envOrDefault "HOMEBREW_TAP_OWNER" "forgen-team" }}'
+      name: homebrew-tap
+      token: '{{ envOrDefault "HOMEBREW_TAP_TOKEN" "" }}'
+    license: MIT
+    # The binary is not notarized yet: drop the download quarantine so macOS lets it start.
+    custom_block: |
+      postflight do
+        if OS.mac?
+          system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/chiron"]
+        end
+      end
+    caveats: |
+      Start chiron with `chiron` (or try a made-up team with `chiron --demo`); it opens http://127.0.0.1:4720.
+      The AI steps need the Claude Code CLI (`claude`) logged in once. Everything else works without it.
+      Read USE-POLICY.md before using it with real teammates.

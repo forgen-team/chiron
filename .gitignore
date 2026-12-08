@@ -1,0 +1,15 @@
+# build output
+/dist/
+/internal/webui/dist/*
+!/internal/webui/dist/.gitkeep
+/internal/witems/dist/*
+!/internal/witems/dist/.gitkeep
+web/node_modules/
+
+# local data — never commit (teammate notes live only on this machine, design §12)
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+.DS_Store

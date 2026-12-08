@@ -1,0 +1,17 @@
+# Files that exist only for the Witems (host app shell) app mode — the public build does not need them.
+# scripts/check-public-build.sh (make check-public) deletes these lines' files in a temporary copy, then checks
+# that the standalone app passes web typecheck, lint, test and build and go vet and go build (no tags).
+# One repository-relative path per line: a file, dir/** (everything under it) or a * glob.
+# "npm-script: name" removes that script from web/package.json.
+# A line that matches nothing is an error (so a stale list shows up).
+
+# Web: Module Federation remote (npm run build:witems → internal/witems/dist)
+web/src/witems/**
+web/vite.witems.config.ts
+web/witems.html
+npm-script: build:witems
+
+# Go: files built only with -tags witems (an untagged build already compiles without them — removing them must change nothing)
+internal/witems/**
+cmd/chiron/witems_on.go
+cmd/chiron/witems_on_test.go
