@@ -126,6 +126,23 @@ type Joined struct {
 	Display string `json:"display"`
 }
 
+// JoinsToConfirm is the surname-joined spellings the owner still has to check
+// before approving: none once acknowledged, and never a spelling the current
+// rule reads as a word + particle ("전송이", pseudo.JoinedIsWord) — notes saved
+// before that rule may hold such joins, and the banner no longer shows them.
+func (n Notes) JoinsToConfirm() []Joined {
+	if n.JoinedAck {
+		return nil
+	}
+	var out []Joined
+	for _, j := range n.Joined {
+		if !pseudo.JoinedIsWord(j.Text) {
+			out = append(out, j)
+		}
+	}
+	return out
+}
+
 // DecodeNotes reads a meeting's notes. Lists and maps are never nil — a record
 // that was never extracted (empty raw) or old JSON without a field still answers
 // joined/rejected/unansweredAxes as []/{} rather than null, which screens index.

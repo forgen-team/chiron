@@ -157,7 +157,7 @@ func (s *Service) Approve(ctx context.Context, id, candidateID string, a meeting
 	if err != nil {
 		return store.Candidate{}, fmt.Errorf("decode notes: %w", err)
 	}
-	if len(notes.Joined) > 0 && !notes.JoinedAck {
+	if len(notes.JoinsToConfirm()) > 0 {
 		return store.Candidate{}, meetings.ErrJoinsUnconfirmed
 	}
 	in, err := meetings.ApproveInputFor(store.SourceRehearsalOutcome, r.ID, deref(r.OutcomeAt), deref(r.ActualReaction), p, a)

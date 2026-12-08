@@ -434,3 +434,41 @@ func TestListReviewCandidatesJoins(t *testing.T) {
 		t.Fatalf("confirmed joins still listed: %+v", l.Joins)
 	}
 }
+
+// 새 판정 전에 저장된 묶음 중 낱말 + 조사("전송이")는 배너에서 뺀다(DB 는 그대로). 이름은 가짜다.
+func TestListReviewJoinsDropsWordJoins(t *testing.T) {
+	f := newReviewFixture(t)
+	ctx := context.Background()
+	notes := `{"joined":[{"text":"전송이","token":"⟦P1⟧","display":"송이"},{"text":"박송이","token":"⟦P1⟧","display":"송이"}],"joinedAck":false,"rejected":{},"unansweredAxes":[]}`
+	exec(t, f.st, `UPDATE slack_pulls SET extraction_notes = ? WHERE id = 'pull1'`, notes)
+	l, err := f.st.ListReviewCandidates(ctx, ReviewFilter{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(l.Joins) != 1 || len(l.Joins[0].Joined) != 1 || l.Joins[0].Joined[0].Text != "박송이" {
+		t.Fatalf("joins %+v, want only 박송이", l.Joins)
+	}
+	var kept string
+	if err := f.st.DB().QueryRow(`SELECT extraction_notes FROM slack_pulls WHERE id = 'pull1'`).Scan(&kept); err != nil || kept != notes {
+		t.Fatalf("notes changed: %s %v", kept, err)
+	}
+	exec(t, f.st, `UPDATE slack_pulls SET extraction_notes = ? WHERE id = 'pull1'`,
+		`{"joined":[{"text":"전송이","token":"⟦P1⟧","display":"송이"},{"text":"배송이","token":"⟦P1⟧","display":"송이"}],"joinedAck":false,"rejected":{},"unansweredAxes":[]}`)
+	if l, _ := f.st.ListReviewCandidates(ctx, ReviewFilter{}); l.Joins == nil || len(l.Joins) != 0 {
+		t.Fatalf("word-only joins still listed: %+v", l.Joins)
+	}
+}
+
+// 공백 걸친 표기("정상 연")와 사전 낱말 + 하("추산하")도 배너에서 뺀다. 이름은 가짜다.
+func TestListReviewJoinsDropsSpanAndVerbJoins(t *testing.T) {
+	f := newReviewFixture(t)
+	exec(t, f.st, `UPDATE slack_pulls SET extraction_notes = ? WHERE id = 'pull1'`,
+		`{"joined":[{"text":"정상 연","token":"⟦P1⟧","display":"상연"},{"text":"우선 하","token":"⟦P2⟧","display":"선하"},{"text":"추산하","token":"⟦P3⟧","display":"산하"},{"text":"박산하","token":"⟦P3⟧","display":"산하"}],"joinedAck":false,"rejected":{},"unansweredAxes":[]}`)
+	l, err := f.st.ListReviewCandidates(context.Background(), ReviewFilter{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(l.Joins) != 1 || len(l.Joins[0].Joined) != 1 || l.Joins[0].Joined[0].Text != "박산하" {
+		t.Fatalf("joins %+v, want only 박산하", l.Joins)
+	}
+}

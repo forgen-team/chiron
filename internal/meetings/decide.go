@@ -39,7 +39,7 @@ func (s *Service) Approve(ctx context.Context, meetingID, candidateID string, a 
 	if err != nil {
 		return store.Candidate{}, fmt.Errorf("decode notes: %w", err)
 	}
-	if len(notes.Joined) > 0 && !notes.JoinedAck {
+	if len(notes.JoinsToConfirm()) > 0 {
 		return store.Candidate{}, ErrJoinsUnconfirmed
 	}
 	items, err := s.Store.ListMeetingItems(ctx, meetingID)

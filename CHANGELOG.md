@@ -2,6 +2,12 @@
 
 All notable changes to chiron are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow the `v*` tags. chiron is pre-1.0: anything may change between minor versions.
 
+## 0.4.5 — 2026-12-08
+
+### Fixed
+- Pseudonymization no longer links a name that was matched across two words (the space between them was ignored), and no longer reads a word + 하다 (for example 추산하는) as a family name plus a given name. When a match sits in the middle of a word, it is held for review instead of being linked.
+- Joins saved before 0.4.4 that are really a word + particle (or that span two words) no longer show the "same person" banner and no longer hold back approval.
+
 ## 0.4.4 — 2026-12-08
 
 ### Fixed

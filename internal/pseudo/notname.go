@@ -21,6 +21,15 @@ import "strings"
 //
 // 나뉘지 않거나 낱말 근거가 없으면 예전과 같다(성씨면 묶고 확인받기, 아니면 보류).
 //
+// 운영에서 찾은 같은 종류 오탐(2026-12-08)으로 세 규칙을 위 단계보다 먼저 본다.
+//  4. 두 낱말에 걸침: 표기가 공백을 사이에 두고 맞았다("정상 연도" ↔ "상연") — 이름이 아니다.
+//  5. 낱말 한가운데: 덩어리 바로 뒤 글자가 이름 뒤에 올 수 없는 음절이다 — 확인 필요.
+//  6. 낱말 + 하다/되다: 표기가 하·되로 끝난다("추산하는" ↔ "산하"). 호칭이나 동사 어간 뒤에 못 오는
+//     조사("가·를")가 붙으면 이름, 앞부분이 낱말 사전에 있으면 낱말, 어미가 이어지면 확인 필요.
+//     뒤에 아무것도 없으면("박산하 의견") 예전대로다.
+//     잃을 위험: 하로 끝나는 이름(산하·서하·윤하…) 뒤에 "는·도·였"이 붙으면("박산하는") 예전에는
+//     묶었지만 이제 보류·가리기로 간다. 새지는 않고, 대가는 확인 한 번이다.
+//
 // 놓칠 위험과 대가: 정말로 "전송이"라는 사람이 있고, 그 사람의 전체 이름이 사전에 없으며, 호칭 없이
 // 이름만 쓰인 경우에만 원문 그대로 나간다. 팀원은 표시 이름(전체 이름)이 사전에 먼저 등록되므로
 // "전송이"라는 팀원은 전체 표기로 먼저 바뀐다(가장 긴 표기 우선). 남는 경우는 사전에 없는 사람의
@@ -83,10 +92,20 @@ func wordVerdict(src []rune, surf, end int, ctx []rune) verdict {
 	if surf < 1 || !isHangulSyllable(src[surf-1]) {
 		return verdictName
 	}
+	if spansSpace(src[surf:end]) {
+		return verdictWord
+	}
 	for _, r := range src[surf:end] {
 		if !isHangulSyllable(r) {
 			return verdictName
 		}
+	}
+	rest := src[end:]
+	if midWord(rest) {
+		return verdictUnsure
+	}
+	if v, ok := verbStem(src[surf-1], src[surf:end], rest); ok {
+		return v
 	}
 	w, p, ok := splitParticle(src[surf-1], src[surf:end])
 	if !ok || personAfter(src[end:], p) {
@@ -99,6 +118,90 @@ func wordVerdict(src []rune, surf, end int, ctx []rune) verdict {
 		return verdictUnsure
 	}
 	return verdictName
+}
+
+// spansSpace: the surface was matched across a space ("정상 연도" for "상연",
+// "우선 하는" for "선하") — normalize drops separators, so the dictionary
+// spelling lines up with the end of one word and the start of the next. With a
+// syllable glued in front, its first part is the tail of that word ("정상"),
+// not a given name, so it is no match at all (규칙 4, 2026-12-08 운영 오탐).
+// Only Hangul with spaces inside counts ("전 송이" — a surname set apart — is
+// not this case); Latin spellings keep the old hold.
+func spansSpace(surface []rune) bool {
+	if len(surface) == 0 || !isHangulSyllable(surface[0]) {
+		return false
+	}
+	space := false
+	for _, r := range surface {
+		switch {
+		case r == ' ' || r == '\u00a0' || r == '\u3000':
+			space = true
+		case !isHangulSyllable(r):
+			return false
+		}
+	}
+	return space
+}
+
+// followerSyllables: syllables that may come right after a name — the first
+// syllable of every particle or honorific above, plus copula contractions
+// ("지은인데", "지은임", "지은일걸", "지은입니다"). boundaryAfter compares jamo
+// prefixes, so "산하록"·"송이있" pass it; they fail here (규칙 5).
+var followerSyllables = func() map[string]bool {
+	out := toSet("인", "임", "일", "입")
+	for _, p := range particles {
+		out[string([]rune(p)[0])] = true
+	}
+	return out
+}()
+
+// midWord: the chunk is followed directly by a Hangul syllable that cannot
+// follow a name, so the chunk is likely the middle of a longer word (규칙 5).
+// [추정] 띄어쓰기를 빠뜨린 이름("박송이있어요")도 같은 꼴이라 이름이 아니라고 단정하지 않고
+// 확인 필요(보류·가리기)로 보낸다 — 묶지도, 원문 그대로 보내지도 않는다.
+func midWord(rest []rune) bool {
+	return len(rest) > 0 && isHangulSyllable(rest[0]) && !followerSyllables[string(rest[0])]
+}
+
+// verbEnds: a surface ending in one of these may be the 하/되 of a verb
+// ("추산하는" = 추산 + 하는, not 추 + 산하 + 는).
+var verbEnds = toSet("하", "되")
+
+// verbalNouns: 하다/되다 앞에 흔히 쓰이고 앞 글자가 성씨로도 쓰이는 낱말 — "정산하는"·"우선하는".
+// commonWords 도 함께 본다("전송하는", "설정하는"). [추정] 이름과 겹치기 쉬운 낱말(인도→인도하 등)은
+// 넣지 않고 아래 확인 필요 규칙에 맡긴다.
+var verbalNouns = toSet("추산", "정산", "우선", "지도", "주도", "유도", "지시", "표시", "제시", "인수", "공연")
+
+// nameAfterStem: particles that never follow the stem of a 하/되 verb, so a
+// surface ending in 하 that takes them is a name ("박산하가", "박산하를").
+var nameAfterStem = []string{"가", "를", "랑", "와", "의", "께", "야", "한테", "에게"}
+
+// verbStem judges a surface that ends in 하/되 (규칙 6). An honorific or a
+// name-only particle after it → a name. prev + the rest of the surface in the
+// verbal-noun lists → a word. Otherwise, when a verb ending may follow
+// ("추산하는", "박산하는", "…하였다") it is unsure: not joined, held for a check.
+// Nothing after it ("박산하 의견") keeps the old rule. ok is false when the
+// surface does not end in 하/되.
+func verbStem(prev rune, surface, rest []rune) (verdict, bool) {
+	if len(surface) < 2 || !verbEnds[string(surface[len(surface)-1])] {
+		return verdictName, false
+	}
+	if personAfter(rest, "") {
+		return verdictName, true
+	}
+	for _, q := range nameAfterStem {
+		if strings.HasPrefix(string(rest), q) {
+			return verdictName, true
+		}
+	}
+	w := string(prev) + string(surface[:len(surface)-1])
+	if commonWords[w] || verbalNouns[w] {
+		return verdictWord, true
+	}
+	if len(rest) > 0 && isHangulSyllable(rest[0]) {
+		return verdictUnsure, true
+	}
+	return verdictName, true
 }
 
 // splitParticle splits prev+surface into word + case particle (the surface's last syllable).
@@ -195,4 +298,23 @@ func usedAlone(ctx, word []rune, ambiguous rune) bool {
 		}
 	}
 	return false
+}
+
+// JoinedIsWord re-judges a stored surname_joined spelling (Finding.Text — the
+// surname syllable plus the dictionary surface, e.g. "전송이") with the rule
+// above. True only for verdictWord: the spelling is a dictionary word + case
+// particle, so the earlier join was wrong and needs no confirmation. The text
+// after the spelling (an honorific) was not stored, so this sees less than the
+// first pass did — [추정] "전송이님" 처럼 사전 낱말과 같은 이름에 호칭이 붙었던 드문
+// 경우는 확인 목록에서 빠진다. 그 글은 이미 가명으로 바뀌어 나갔으므로 새는 것은 없다.
+// Same-text evidence (verdictUnsure) is not available here and never hides a join.
+//
+// A stored spelling with a space inside ("정상 연", "우선 하") was matched across
+// two words and is never a name (spansSpace). One ending in 하/되 ("추산하")
+// is a word only when the verbal-noun lists know it: the verb ending that
+// followed was not stored, and hiding "박산하" (박 + 산하, a real join to check)
+// would be worse than one extra check.
+func JoinedIsWord(text string) bool {
+	src := []rune(prepare(text))
+	return len(src) >= 3 && wordVerdict(src, 1, len(src), src) == verdictWord
 }

@@ -54,7 +54,7 @@ func (s *Service) approve(ctx context.Context, pullID, candidateID string, a mee
 	}
 	// 성씨 붙임 확인: 팀장이 직접 승인할 때만 먼저 확인받는다. 자동 반영은 기다리지 않는다(설계 결정 15·19) —
 	// 이미 가명으로 바뀐 글이라 새는 것은 늘지 않고, 다른 사람이면 근거 후보 화면 알림을 보고 빼기로 고친다.
-	if !auto && len(notes.Joined) > 0 && !notes.JoinedAck {
+	if !auto && len(notes.JoinsToConfirm()) > 0 {
 		return store.Candidate{}, meetings.ErrJoinsUnconfirmed
 	}
 	msgs, err := s.Store.SlackPullMessages(ctx, pullID)

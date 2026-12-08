@@ -419,3 +419,17 @@ func TestExplainedCandidateApprovesAsPending(t *testing.T) {
 		t.Fatalf("axis caution %d explained %d evidence %+v", v.CautionCount, v.ExplainedCount, v.Evidence)
 	}
 }
+
+// 승인 전 확인할 묶음: 확인했으면 없고, 낱말 + 조사("전송이")는 빼고 본다.
+func TestJoinsToConfirm(t *testing.T) {
+	word, name := Joined{Text: "전송이", Token: "⟦P1⟧", Display: "송이"}, Joined{Text: "박송이", Token: "⟦P1⟧", Display: "송이"}
+	if got := (Notes{Joined: []Joined{word, name}}).JoinsToConfirm(); len(got) != 1 || got[0].Text != "박송이" {
+		t.Fatalf("got %+v, want only 박송이", got)
+	}
+	if got := (Notes{Joined: []Joined{word}}).JoinsToConfirm(); len(got) != 0 {
+		t.Fatalf("word-only: %+v", got)
+	}
+	if got := (Notes{Joined: []Joined{name}, JoinedAck: true}).JoinsToConfirm(); len(got) != 0 {
+		t.Fatalf("acknowledged: %+v", got)
+	}
+}

@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+
+	"github.com/forgen-team/chiron/internal/pseudo"
 )
 
 // Source chips of the review screen. meeting, slack and
@@ -212,13 +214,23 @@ func (s *SQLiteStore) reviewJoins(ctx context.Context, f ReviewFilter) ([]Review
 			Joined    []JoinedSpell `json:"joined"`
 			JoinedAck bool          `json:"joinedAck"`
 		}
-		if !notes.Valid || json.Unmarshal([]byte(notes.String), &n) != nil || len(n.Joined) == 0 || n.JoinedAck {
+		if !notes.Valid || json.Unmarshal([]byte(notes.String), &n) != nil || n.JoinedAck {
+			continue
+		}
+		// 새 판정으로 낱말 + 조사("전송이")인 표기는 뺀다 — 그 규칙 전에 저장된 notes 에 남은
+		// 잘못된 묶음이다. DB 는 그대로 두고 읽을 때만 거른다(승인 차단도 같은 규칙, meetings.Notes.JoinsToConfirm).
+		j.Joined = []JoinedSpell{}
+		for _, x := range n.Joined {
+			if !pseudo.JoinedIsWord(x.Text) {
+				j.Joined = append(j.Joined, x)
+			}
+		}
+		if len(j.Joined) == 0 {
 			continue
 		}
 		if j.SourceKind == SourceRehearsalOutcome {
 			j.SourceKind = ChipRehearsal
 		}
-		j.Joined = n.Joined
 		out = append(out, j)
 	}
 	return out, rows.Err()
