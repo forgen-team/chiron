@@ -9,11 +9,13 @@ import { useClaudeStatus } from "@/src/app/ClaudeStatusBanner";
 import { statusMessage, statusSteps } from "@/src/shared/api/client";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { kstDateTime } from "@/src/shared/lib/format";
-import { Button, EmptyState, List, ListRow, ListSkeleton, Menu, Section, Select, Sheet, Skeleton, TextField, useConfirm, useToast, type MenuItemDef } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, ListSkeleton, Section, Select, Sheet, Skeleton, TextField, useConfirm, useToast } from "@wooo-jin/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 import { SaveError } from "@/src/shared/ui/SaveError";
+import { RowMenu, type RowMenuItem } from "@/src/shared/ui/RowMenu";
+import { armFocusAfterRemoval } from "@/src/shared/lib/focusAfterRemoval";
 
 const KIND_LABEL: Record<PseudonymKind, MessageKey> = {
   person: "settings.pseudonyms.kind.person", org: "settings.pseudonyms.kind.org", team: "settings.pseudonyms.kind.team",
@@ -117,7 +119,7 @@ function Dictionary() {
           <List aria-label={t("settings.pseudonyms.not_names_list")}>
             {dict.data.exceptions.map((x) => (
               <ListRow key={x.id} title={x.word}
-                trailing={<Button variant="ghost" size="sm" aria-label={t("settings.pseudonyms.remove_word", { word: x.word })} onClick={() => unexcept.mutate({ id: x.id, word: x.word })}>{t("settings.remove")}</Button>} />
+                trailing={<Button variant="ghost" size="sm" aria-label={t("settings.pseudonyms.remove_word", { word: x.word })} onClick={(e) => { armFocusAfterRemoval(e.currentTarget); unexcept.mutate({ id: x.id, word: x.word }); }}>{t("settings.remove")}</Button>} />
             ))}
           </List>
         )}
@@ -148,11 +150,11 @@ function EntryGroups({ entries, onRemove, action, footer, children }: {
           <List aria-label={t("settings.pseudonyms.names_list")}>
             {tokens.map((token) => {
               const group = entries.filter((e) => e.token === token);
-              const removable: MenuItemDef[] = group.filter((e) => !e.auto).map((e) => ({ key: e.id, label: t("settings.pseudonyms.remove_title", { surface: e.surface }), danger: true, onSelect: () => onRemove(e) }));
+              const removable: RowMenuItem[] = group.filter((e) => !e.auto).map((e) => ({ key: e.id, label: t("settings.pseudonyms.remove_title", { surface: e.surface }), danger: true, leaves: true, onSelect: () => onRemove(e) }));
               return (
                 <ListRow key={token} title={groupTitle(token, group[0], t)} metaLines={2}
                   meta={group.map((e) => (e.auto ? t("settings.pseudonyms.auto", { surface: e.surface }) : e.surface)).join(" · ")}
-                  trailing={removable.length > 0 ? <Menu label={t("settings.more_of", { name: token })} items={removable} /> : undefined} />
+                  trailing={removable.length > 0 ? <RowMenu label={t("settings.more_of", { name: token })} items={removable} /> : undefined} />
               );
             })}
           </List>
@@ -176,10 +178,10 @@ function SlackGroups({ entries, onRemove }: { entries: PseudonymEntry[]; onRemov
       <List aria-label={t("settings.pseudonyms.slack_people_list")} className="px-3">
         {tokens.map((token) => {
           const group = entries.filter((e) => e.token === token);
-          const items: MenuItemDef[] = group.map((e) => ({ key: e.id, label: t("settings.pseudonyms.remove_title", { surface: e.surface }), danger: true, onSelect: () => onRemove(e) }));
+          const items: RowMenuItem[] = group.map((e) => ({ key: e.id, label: t("settings.pseudonyms.remove_title", { surface: e.surface }), danger: true, leaves: true, onSelect: () => onRemove(e) }));
           return (
             <ListRow key={token} title={t("settings.pseudonyms.group_slack", { token })} metaLines={2} meta={group.map((e) => e.surface).join(" · ")}
-              trailing={<Menu label={t("settings.more_of", { name: token })} items={items} />} />
+              trailing={<RowMenu label={t("settings.more_of", { name: token })} items={items} />} />
           );
         })}
       </List>
@@ -211,10 +213,10 @@ function MaskedWords({ words }: { words: MaskedWord[] }) {
             <ListRow key={w.word} title={w.word} meta={t("settings.pseudonyms.masked_meta", { times: w.seen, at: kstDateTime(w.lastAt) })}
               trailing={(
                 <div className="flex flex-wrap items-center gap-1">
-                  <Button variant="ghost" size="sm" disabled={busy} onClick={() => asName.mutate(w.word)}>{t("settings.pseudonyms.masked_name")}</Button>
-                  <Button variant="ghost" size="sm" disabled={busy} onClick={() => notName.mutate(w.word)}>{t("settings.pseudonyms.masked_not_name")}</Button>
-                  <Menu label={t("settings.pseudonyms.masked_more", { word: w.word })}
-                    items={[{ key: "dismiss", label: t("settings.pseudonyms.masked_dismiss"), onSelect: () => dismiss.mutate(w.word) }]} />
+                  <Button variant="ghost" size="sm" disabled={busy} onClick={(e) => { armFocusAfterRemoval(e.currentTarget); asName.mutate(w.word); }}>{t("settings.pseudonyms.masked_name")}</Button>
+                  <Button variant="ghost" size="sm" disabled={busy} onClick={(e) => { armFocusAfterRemoval(e.currentTarget); notName.mutate(w.word); }}>{t("settings.pseudonyms.masked_not_name")}</Button>
+                  <RowMenu label={t("settings.pseudonyms.masked_more", { word: w.word })}
+                    items={[{ key: "dismiss", label: t("settings.pseudonyms.masked_dismiss"), leaves: true, onSelect: () => dismiss.mutate(w.word) }]} />
                 </div>
               )} />
           ))}

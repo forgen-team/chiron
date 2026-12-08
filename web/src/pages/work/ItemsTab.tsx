@@ -3,12 +3,13 @@ import { Check } from "lucide-react";
 import { errorMessage } from "@/src/shared/api/client";
 import { isAllocatable, type Member } from "@/src/shared/api/team";
 import { deleteWorkItem, listWorkItems, listWorkTypes, restoreWorkItem, updateWorkItem, workKeys, type WorkItem, type WorkItemInput, type WorkType } from "@/src/shared/api/work";
-import { EmptyState, IconButton, List, ListRow, Menu, Section, useToast, type MenuItemDef } from "@wooo-jin/ui";
+import { EmptyState, IconButton, List, ListRow, Section, useToast } from "@wooo-jin/ui";
 import { useT } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { hours, Loading, STATUS_LABELS, useInvalidateWork, useScreenParams } from "./shared";
 import { TypesSection } from "./TypesSection";
+import { RowMenu, type RowMenuItem } from "@/src/shared/ui/RowMenu";
 
 /** 일 탭: 일 기록(최신 순 — 사람·속도로 정렬하지 않는다) + 일 종류. 일 기록·끝남 기록·자세히는 주소의 시트·패널(`?new=1` `?finish=` `?item=`)로 연다. */
 export function ItemsTab({ members }: { members: Member[] }) {
@@ -71,11 +72,12 @@ function ItemRow({ item, members, types }: { item: WorkItem; members: Member[]; 
   };
   // 지우면 이 일에 고정한 예측(추정 점검 기록)도 함께 지워지지만, 서버가 돌려준 묶음으로 되돌릴 수 있다 → 바로 지우고 되돌리기 토스트.
   const erase = () => remove.mutate();
-  const menu: MenuItemDef[] = [
+  const menu: RowMenuItem[] = [
     ...(item.status === "planned" ? [{ key: "start", label: t("work.start"), onSelect: () => update.mutate({ status: "in_progress" }) }] : []),
-    ...(open ? [{ key: "drop", label: t("work.drop"), onSelect: drop }] : []),
+    // 그만둔 일은 열린 일 목록에서 빠진다.
+    ...(open ? [{ key: "drop", label: t("work.drop"), leaves: true, onSelect: drop }] : []),
     { key: "detail", label: t("work.details"), href: href({ item: item.id }) },
-    { key: "delete", label: t("work.delete"), danger: true, onSelect: erase },
+    { key: "delete", label: t("work.delete"), danger: true, leaves: true, onSelect: erase },
   ];
   return (
     <>
@@ -83,7 +85,7 @@ function ItemRow({ item, members, types }: { item: WorkItem; members: Member[]; 
         trailing={(
           <>
             {open ? <IconButton aria-label={t("work.finish_of", { title: item.title })} variant="ghost" icon={<Check className="h-4 w-4" aria-hidden="true" />} onClick={() => go({ finish: item.id })} /> : null}
-            <Menu label={t("work.more_of", { name: item.title })} items={menu} />
+            <RowMenu label={t("work.more_of", { name: item.title })} items={menu} />
           </>
         )} />
       {update.error || remove.error ? <li><SaveError error={update.error ?? remove.error} /></li> : null}

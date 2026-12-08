@@ -6,9 +6,10 @@ import { getAccuracy, rehearsalKeys } from "@/src/shared/api/rehearsals";
 import { splitPlanned, type TodayView } from "@/src/shared/api/signals";
 import { t, useT, type MessageKey } from "@/src/shared/i18n";
 import { kstTime } from "@/src/shared/lib/format";
-import { ErrorState, ListRow, Menu, Skeleton, TodaySection } from "@wooo-jin/ui";
+import { ErrorState, ListRow, Skeleton, TodaySection } from "@wooo-jin/ui";
 import { Bundle } from "./Bundle";
 import { kstSlashDay, slashDayWeek } from "./todayFormat";
+import { RowMenu } from "@/src/shared/ui/RowMenu";
 
 const enc = encodeURIComponent;
 
@@ -40,9 +41,9 @@ export function ReadBox({ view, onLater, onDelete }: ReadBoxProps) {
       <Bundle key="arch" name={t("today.archived")} count={view.archived.length} more={{ label: t("today.see_all"), to: "/members?show=archived" }}
         rows={view.archived.map((a) => (
           <ListRow key={a.memberId} href={`/members/${enc(a.memberId)}`} title={a.memberName} meta={t("today.archived_since", { day: kstSlashDay(a.archivedAt) })}
-            trailing={<Menu label={t("today.member_more", { name: a.memberName })} items={[
-              { key: "later", label: t("today.ask_later"), onSelect: () => onLater(a) },
-              { key: "delete", label: t("app.action.member_delete"), danger: true, onSelect: () => onDelete(a) },
+            trailing={<RowMenu label={t("today.member_more", { name: a.memberName })} items={[
+              { key: "later", label: t("today.ask_later"), leaves: true, onSelect: () => onLater(a) },
+              { key: "delete", label: t("app.action.member_delete"), danger: true, leaves: true, onSelect: () => onDelete(a) },
             ]} />} />
         ))} />,
     );

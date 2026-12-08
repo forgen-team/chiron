@@ -2,12 +2,13 @@ import { useState } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { deleteOverride, deleteWeight, setRule, setWeight, type RuleParams, type SignalSettings, type WeightSettings } from "@/src/shared/api/state";
 import type { Member } from "@/src/shared/api/team";
-import { Button, EmptyState, List, ListRow, Menu, Section, Select, TextField, useConfirm, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, Section, Select, TextField, useConfirm, useToast } from "@wooo-jin/ui";
 import { useT } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { SwitchRow } from "@/src/shared/ui/SwitchRow";
 import { Loaded, ParamFields, ReasonField, ReasonSheet, useEditParam, useTuningSave } from "./shared";
 import { RULES, TRAIT_AXES, ruleLabel, ruleSummary, traitLabel } from "./rules";
+import { RowMenu } from "@/src/shared/ui/RowMenu";
 
 /** "요약 · 사유: 「…」"(사유가 없으면 요약만). */
 function withReason(t: ReturnType<typeof useT>, text: string, reason: string | null): string {
@@ -40,12 +41,12 @@ export function OverrideSection({ signals, weights }: { signals: UseQueryResult<
                   {s.overrides.map((o) => (
                     <ListRow key={`rule-${o.ruleKey}-${o.memberId}`} title={`${o.memberName} · ${ruleLabel(o.ruleKey)}`} metaLines={2}
                       meta={withReason(t, o.enabled ? ruleSummary(o.ruleKey, o.params) : t("settings.criteria.override_off"), o.reason)}
-                      trailing={<Menu label={t("settings.more_of", { name: `${o.memberName} ${ruleLabel(o.ruleKey)}` })} items={[{ key: "del", label: t("settings.criteria.clear"), danger: true, onSelect: () => void ask(`${o.memberName} · ${ruleLabel(o.ruleKey)}`, () => deleteOverride(o.ruleKey, o.memberId ?? "")) }]} />} />
+                      trailing={<RowMenu label={t("settings.more_of", { name: `${o.memberName} ${ruleLabel(o.ruleKey)}` })} items={[{ key: "del", label: t("settings.criteria.clear"), danger: true, leaves: true, onSelect: () => void ask(`${o.memberName} · ${ruleLabel(o.ruleKey)}`, () => deleteOverride(o.ruleKey, o.memberId ?? "")) }]} />} />
                   ))}
                   {axisRows.map((r) => (
                     <ListRow key={`axis-${r.axisKey}-${r.memberId}`} title={`${r.memberName} · ${t("settings.criteria.axis_importance", { axis: traitLabel(r.axisKey) })}`}
                       meta={t("settings.criteria.importance_meta", { value: r.importance ?? t("settings.criteria.importance_default") })}
-                      trailing={<Menu label={t("settings.more_of", { name: `${r.memberName} ${traitLabel(r.axisKey)}` })} items={[{ key: "del", label: t("settings.criteria.clear"), danger: true, onSelect: () => void ask(`${r.memberName} · ${traitLabel(r.axisKey)}`, () => deleteWeight(r.axisKey, r.memberId)) }]} />} />
+                      trailing={<RowMenu label={t("settings.more_of", { name: `${r.memberName} ${traitLabel(r.axisKey)}` })} items={[{ key: "del", label: t("settings.criteria.clear"), danger: true, leaves: true, onSelect: () => void ask(`${r.memberName} · ${traitLabel(r.axisKey)}`, () => deleteWeight(r.axisKey, r.memberId)) }]} />} />
                   ))}
                 </List>
               );

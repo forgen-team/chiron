@@ -147,6 +147,36 @@ describe("요즘 변화(사람 탭)", () => {
     await waitFor(() => expect(router.state.location.pathname + router.state.location.search).toMatch(/^\/members\/01M\/meetings\/.*signal=tone_shorter/));
   });
 
+  // 31 G7: ⋯ 에서 넘기면 빠진 신호 행 대신 다음 신호 행으로, 문장 줄의 신호를 넘기면 그 줄에 남는다(body 로 떨어지지 않음).
+  it("moves focus to the next signal row when a signal row is skipped, and stays on the sentence when its signal is skipped", async () => {
+    const SLOW = { ...SIGNAL, rule: "reply_slower", ruleLabel: "답이 느려짐", title: "스레드 답이 느려졌어요" };
+    const OTHER = { ...SIGNAL, id: "s2", rule: "no_meeting", ruleLabel: "면담 공백", title: "면담이 오래 비었어요", basis: ["마지막 면담 10/1"] };
+    const THIRD = { ...SIGNAL, id: "s3", rule: "late_night", ruleLabel: "늦은 시간", title: "늦은 시간 글이 늘었어요", basis: ["22시 이후 4번"] };
+    const gone = new Set<string>();
+    const skip = (id: string) => () => { gone.add(id); return { ...SIGNAL, id, state: "dismissed" }; };
+    stubApi(detail({
+      "GET /today?member=01M": () => today({ signals: [SLOW, OTHER, THIRD].filter((s) => !gone.has(s.id)) }),
+      "GET /members/01M/drift": () => changed(),
+      "POST /signals/s1/dismiss": skip("s1"),
+      "POST /signals/s2/dismiss": skip("s2"),
+    }));
+    renderApp("/members/01M");
+    const sec = await lately();
+    const pickSkip = async (title: string) => {
+      const more = await within(sec).findByRole("button", { name: `${title} 더 보기` });
+      more.focus();
+      fireEvent.click(more);
+      fireEvent.click(within(await screen.findByRole("menu", { name: `${title} 더 보기` })).getByRole("menuitem", { name: "이번엔 넘기기" }));
+    };
+    await pickSkip("면담이 오래 비었어요");
+    await waitFor(() => expect(within(sec).getByRole("button", { name: "늦은 시간 글이 늘었어요 면담 준비" })).toHaveFocus());
+    await pickSkip("스레드 답이 느려졌어요");
+    const slower = within(sec).getByRole("listitem", { name: SLOWER });
+    await waitFor(() => expect(slower).not.toHaveAttribute("data-signal"));
+    // 줄은 남고 ⋯ 만 사라졌으니 같은 줄의 남은 조작('왜' 줄)으로.
+    await waitFor(() => expect(slower.contains(document.activeElement)).toBe(true));
+  });
+
   it("shows a retry when the changes fail to load, keeping the signals", async () => {
     stubApi(detail({ "GET /today?member=01M": () => today({ signals: [SIGNAL] }), "GET /members/01M/drift": () => new Reply(500, { error: { code: "INTERNAL", message: "x", requestId: "t" } }) }));
     renderApp("/members/01M");

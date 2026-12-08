@@ -181,20 +181,25 @@ describe("이번 주 › 더 보기(옛 오늘)", () => {
 
   it("넘기기는 바로 실행하고 토스트 [되돌리기] = reopen", async () => {
     const calls: string[] = [];
+    let dismissed = false;
     stubApi({
       ...BASE,
-      "GET /today": () => view(),
-      "POST /signals/S1/dismiss": () => { calls.push("dismiss"); return { ...SIGNAL, state: "dismissed" }; },
-      "POST /signals/S1/reopen": () => { calls.push("reopen"); return SIGNAL; },
+      "GET /today": () => (dismissed ? view({ signals: view().signals.filter((s) => s.id !== "S1") }) : view()),
+      "POST /signals/S1/dismiss": () => { calls.push("dismiss"); dismissed = true; return { ...SIGNAL, state: "dismissed" }; },
+      "POST /signals/S1/reopen": () => { calls.push("reopen"); dismissed = false; return SIGNAL; },
     });
     renderAt("/");
     await openMore();
-    fireEvent.click(await screen.findByRole("button", { name: "민수 신호 더 보기" }));
+    const more = await screen.findByRole("button", { name: "민수 신호 더 보기" });
+    more.focus();
+    fireEvent.click(more);
     const menu = within(await screen.findByRole("menu", { name: "민수 신호 더 보기" }));
     expect(menu.queryByRole("menuitem", { name: "확인함" })).toBeNull();
     expect(menu.getByRole("menuitem", { name: "이 신호 규칙 끄기" })).toHaveAttribute("href", "/settings/criteria");
     fireEvent.click(menu.getByRole("menuitem", { name: "이번엔 넘기기" }));
     const status = await screen.findByText("민수 님 신호를 넘겼어요");
+    // 31 G7: 빠진 행 대신 다음 행으로(body 로 떨어지지 않음).
+    await waitFor(() => expect(screen.getByRole("link", { name: /^민수 · 신호 1개 더/ })).toHaveFocus());
     fireEvent.click(within(status.closest("[role=status], [role=alert], li, div") as HTMLElement).getByRole("button", { name: "되돌리기" }));
     await waitFor(() => expect(calls).toEqual(["dismiss", "reopen"]));
   });

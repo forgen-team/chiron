@@ -3,9 +3,10 @@ import { NotebookPen } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { driftKeys, getDrift, type Drift, type DriftChange } from "@/src/shared/api/drift";
 import { actOnSignal, getToday, todayKeys, type Signal, type SignalAction } from "@/src/shared/api/signals";
-import { IconButton, List, ListRow, Menu, Section, Skeleton, useToast, type MenuItemDef } from "@wooo-jin/ui";
+import { IconButton, List, ListRow, Section, Skeleton, useToast } from "@wooo-jin/ui";
 import { t as tNow, useT, type MessageKey } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
+import { RowMenu, type RowMenuItem } from "@/src/shared/ui/RowMenu";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { WatchList, WhyLine } from "@/src/shared/ui/WhyLine";
 
@@ -63,10 +64,10 @@ function useSignalActions(memberId: string) {
   return {
     error: act.error,
     prep: (s: Signal) => navigate(`/members/${enc(memberId)}/meetings/next?signal=${enc(s.rule)}`),
-    items: (s: Signal): MenuItemDef[] => [
-      { key: "dismiss", label: tNow("members.talk.dismiss"), onSelect: () => run(s, "dismiss") },
-      { key: "snooze", label: tNow("members.talk.snooze"), onSelect: () => run(s, "snooze") },
-      ...(s.ackLabel ? [{ key: "ack", label: s.ackLabel, onSelect: () => run(s, "ack") }] : []),
+    items: (s: Signal): RowMenuItem[] => [
+      { key: "dismiss", label: tNow("members.talk.dismiss"), leaves: true, onSelect: () => run(s, "dismiss") },
+      { key: "snooze", label: tNow("members.talk.snooze"), leaves: true, onSelect: () => run(s, "snooze") },
+      ...(s.ackLabel ? [{ key: "ack", label: s.ackLabel, leaves: true, onSelect: () => run(s, "ack") }] : []),
       { key: "rule", label: tNow("members.talk.rule_off"), href: "/settings/criteria" },
     ],
   };
@@ -78,7 +79,7 @@ function SignalTrailing({ signal: s, actions }: { signal: Signal; actions: Signa
     <>
       <IconButton variant="ghost" aria-label={t("members.talk.signal_prep", { title: s.title })} icon={<NotebookPen className="h-4 w-4" aria-hidden="true" />}
         onClick={() => actions.prep(s)} />
-      <Menu label={t("members.more_of", { name: s.title })} items={actions.items(s)} />
+      <RowMenu label={t("members.more_of", { name: s.title })} items={actions.items(s)} />
     </>
   );
 }

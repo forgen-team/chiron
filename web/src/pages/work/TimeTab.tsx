@@ -8,12 +8,13 @@ import {
 import { useT } from "@/src/shared/i18n";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 import { dayLabel } from "@/src/shared/lib/format";
-import { Button, EmptyState, List, ListRow, Menu, Section, Select, Table, TextField, useToast, type TableColumn } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, Section, Select, Table, TextField, useToast, type TableColumn } from "@wooo-jin/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { DayField } from "@/src/shared/ui/DayField";
 import { HolidaysSection } from "./HolidaysSection";
 import { hours, KIND_LABELS, Loading, percent, todayISO, useInvalidateWork } from "./shared";
+import { RowMenu } from "@/src/shared/ui/RowMenu";
 
 /** 가용 시간 탭: 사람별 앞으로 14일 집중 가능 시간(휴가·온콜을 뺀 값, 이름순) 표 · 방해 요인 기록 · 공휴일. */
 export function TimeTab() {
@@ -160,7 +161,7 @@ function InterruptionsSection({ members }: { members: MemberAvailability[] }) {
       <List aria-label={t("work.interruptions")}>
         {rows.map(({ name, it }) => (
           <ListRow key={it.id} title={`${name} · ${interruptionTitle(it, t)}`} meta={`${t(it.planned ? "work.planned" : "work.happened")}${it.note ? ` · ${it.note}` : ""}`}
-            trailing={<Menu label={t("work.more_of", { name: `${name} ${interruptionTitle(it, t)}` })} items={[{ key: "delete", label: t("work.remove"), danger: true, onSelect: () => erase(name, it) }]} />} />
+            trailing={<RowMenu label={t("work.more_of", { name: `${name} ${interruptionTitle(it, t)}` })} items={[{ key: "delete", label: t("work.remove"), danger: true, leaves: true, onSelect: () => erase(name, it) }]} />} />
         ))}
       </List>
       <SaveError error={remove.error ?? restore.error} />

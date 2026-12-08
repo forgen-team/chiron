@@ -144,6 +144,27 @@ describe("settings › 가명 처리", () => {
     expect(posts).toContainEqual(["delete", "s2"]);
   });
 
+  // 31 G7: 가린 낱말을 이름으로 등록·예외로 돌리면 그 줄이 빠지고, 포커스는 다음 줄로(body 로 떨어지지 않음).
+  it("moves focus into the next masked word row when a word leaves the list", async () => {
+    let masked = [
+      { word: "박민수", seen: 3, firstAt: "2026-12-01T00:00:00.000Z", lastAt: "2026-12-03T00:00:00.000Z" },
+      { word: "회의실", seen: 1, firstAt: "2026-12-02T00:00:00.000Z", lastAt: "2026-12-02T00:00:00.000Z" },
+    ];
+    stubApi({
+      "GET /pseudonyms": () => ({ entries: ENTRIES, exceptions: [], masked }),
+      "GET /ai-calls?limit=50": () => ({ calls: [] }),
+      "POST /pseudonyms": () => { masked = masked.filter((w) => w.word !== "박민수"); return ENTRIES[0]; },
+    });
+    renderAt("/settings/pseudonyms");
+    const list = await screen.findByRole("list", { name: "보내기 전에 가린 낱말" });
+    const asName = within(list).getAllByRole("button", { name: "이름으로 등록" })[0];
+    asName.focus();
+    fireEvent.click(asName);
+    await waitFor(() => expect(list).not.toHaveTextContent("박민수"));
+    // 빠지는 순간엔 저장 중이라 다음 줄의 두 버튼이 잠겨 있어, 그 줄의 ⋯ 로 간다.
+    await waitFor(() => expect(within(list).getByRole("button", { name: "「회의실」 더 보기" })).toHaveFocus());
+  });
+
   it("removes a 이름이 아닌 낱말 at once and puts the same word back from the undo toast", async () => {
     let words = [{ id: "x1", word: "지금" }];
     const calls: string[] = [];
@@ -160,6 +181,8 @@ describe("settings › 가명 처리", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(await screen.findByText("「지금」 낱말을 뺐어요")).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole("list", { name: "이름이 아닌 낱말 목록" })).toBeNull());
+    // 31 G7: 마지막 낱말이 빠지면 목록 머리(화면 제목)로.
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: "가명 처리" })).toHaveFocus());
     fireEvent.click(screen.getByRole("button", { name: "되돌리기" }));
     await waitFor(() => expect(calls).toEqual(["DELETE x1", "POST 지금"]));
     expect(await screen.findByRole("list", { name: "이름이 아닌 낱말 목록" })).toHaveTextContent("지금");

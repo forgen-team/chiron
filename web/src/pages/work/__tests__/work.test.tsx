@@ -148,6 +148,8 @@ describe("일 탭", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(await screen.findByText("「결제 웹훅 재시도」 기록을 삭제했어요")).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole("button", { name: "결제 웹훅 재시도 더 보기" })).toBeNull());
+    // 31 G7: 빠진 행 대신 다음 행으로.
+    await waitFor(() => expect(screen.getByRole("link", { name: /^작년 결제 정리/ })).toHaveFocus());
     fireEvent.click(screen.getByRole("button", { name: "되돌리기" }));
     // 지울 때 받은 묶음(일 + 고정한 예측 + 연결)을 그대로 돌려보내 되살린다.
     expect(await screen.findByRole("button", { name: "결제 웹훅 재시도 더 보기" })).toBeInTheDocument();

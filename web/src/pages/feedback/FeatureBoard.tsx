@@ -10,6 +10,7 @@ import { kstDate } from "@/src/shared/lib/format";
 import { Button, EmptyState, List, ListDetail, ListRow, ListSkeleton, Section, Select, useToast } from "@wooo-jin/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { EvidenceRows, MonthRows, TallyRow } from "./ResultLines";
+import { armFocusAfterRemoval } from "@/src/shared/lib/focusAfterRemoval";
 
 /**
  * 기능 목록(T-split): 출시(머지) 최근 순 — 시간 순서일 뿐 기능·사람을 어떤 숫자로도 줄 세우지 않는다.
@@ -100,7 +101,7 @@ function Grouping({ feature, features }: { feature: CXFeatureResult; features: C
           <List aria-label={t("feedback.grouped_list")}>
             {feature.parts.map((part) => (
               <ListRow key={part} title={partTitles.filter((pr) => pr.featureId === part).map((pr) => `#${pr.number} ${pr.title}`).join(", ") || part}
-                trailing={<Button variant="ghost" size="sm" loading={unmerge.isPending && unmerge.variables === part} onClick={() => unmerge.mutate(part)}>{t("feedback.ungroup")}</Button>} />
+                trailing={<Button variant="ghost" size="sm" loading={unmerge.isPending && unmerge.variables === part} onClick={(e) => { armFocusAfterRemoval(e.currentTarget); unmerge.mutate(part); }}>{t("feedback.ungroup")}</Button>} />
             ))}
           </List>
         ) : null}

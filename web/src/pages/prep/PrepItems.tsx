@@ -1,7 +1,8 @@
 import type { Outcome } from "@/src/shared/api/meetings";
-import { Checkbox, List, ListRow, Menu } from "@wooo-jin/ui";
+import { Checkbox, List, ListRow } from "@wooo-jin/ui";
 import { useT } from "@/src/shared/i18n";
 import { KIND_SHORT } from "./labels";
+import { RowMenu } from "@/src/shared/ui/RowMenu";
 
 /** 면담 준비 한 줄 — 준비(PrepItem)든 기록된 면담의 질문(MeetingItem)이든 같은 모양으로 보인다. */
 export interface PrepRow {
@@ -27,9 +28,9 @@ export interface PrepRowActions {
 function rowMenu(t: ReturnType<typeof useT>, label: string, row: PrepRow, actions: PrepRowActions) {
   const busy = actions.busyId === row.scenarioId;
   return (
-    <Menu label={label} items={[
+    <RowMenu label={label} items={[
       { key: "replace", label: t("prep.row.replace"), disabled: busy, onSelect: () => actions.onReplace(row) },
-      { key: "remove", label: t("prep.row.remove"), disabled: busy, onSelect: () => actions.onRemove(row) },
+      { key: "remove", label: t("prep.row.remove"), disabled: busy, leaves: true, onSelect: () => actions.onRemove(row) },
     ]} />
   );
 }

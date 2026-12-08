@@ -4,13 +4,14 @@ import { errorMessage } from "@/src/shared/api/client";
 import { addHoliday, deleteHoliday, listHolidays, workKeys, type Holiday } from "@/src/shared/api/work";
 import { getLang, useT } from "@/src/shared/i18n";
 import { storedDay } from "@/src/shared/lib/format";
-import { Button, List, ListRow, Menu, Section, TextField, useToast } from "@wooo-jin/ui";
+import { Button, List, ListRow, Section, TextField, useToast } from "@wooo-jin/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { RowItem } from "@/src/shared/ui/RowItem";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { DayField } from "@/src/shared/ui/DayField";
 import { Loading, useInvalidateWork } from "./shared";
 import { useInPlaceEdit } from "./useInPlaceEdit";
+import { RowMenu } from "@/src/shared/ui/RowMenu";
 
 const WEEKDAYS = "일월화수목금토";
 
@@ -102,9 +103,9 @@ function HolidayRow({ holiday: h }: { holiday: Holiday }) {
     <>
       <ListRow title={label} onClick={edit.open} liProps={edit.rowProps} meta={h.name ? dayText(h.date) : undefined}
         trailing={(
-          <Menu label={t("work.more_of", { name: label })} items={[
+          <RowMenu label={t("work.more_of", { name: label })} items={[
             { key: "edit", label: t("work.edit"), onSelect: edit.open },
-            { key: "delete", label: t("work.delete"), danger: true, onSelect: erase },
+            { key: "delete", label: t("work.delete"), danger: true, leaves: true, onSelect: erase },
           ]} />
         )} />
       {remove.error ? <li><SaveError error={remove.error} /></li> : null}

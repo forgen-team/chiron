@@ -2,6 +2,11 @@
 
 All notable changes to chiron are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow the `v*` tags. chiron is pre-1.0: anything may change between minor versions.
 
+## 0.4.6 — 2026-12-08
+
+### Fixed
+- When a row leaves a list (archive, delete, skip, remove or clear), keyboard focus moves to the next row, then the previous row, then the list heading, instead of falling to the page body. When the row stays and only its ⋯ menu goes away, focus moves to the row's remaining control.
+
 ## 0.4.5 — 2026-12-08
 
 ### Fixed

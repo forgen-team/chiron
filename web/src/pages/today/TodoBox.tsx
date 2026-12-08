@@ -3,10 +3,11 @@ import { Activity, NotebookPen, Pencil } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { openSignalCount, quietRows, splitPlanned, todoTotal, type QuietRow, type Signal, type SignalAction, type TodayView } from "@/src/shared/api/signals";
 import { useT } from "@/src/shared/i18n";
-import { IconButton, ListRow, Menu, TodaySection } from "@wooo-jin/ui";
+import { IconButton, ListRow, TodaySection } from "@wooo-jin/ui";
 import { portraitMeta, usePortraitSummaries } from "../members/Portrait";
 import { Bundle } from "./Bundle";
 import { kstSlashDay, slashDay } from "./todayFormat";
+import { RowMenu } from "@/src/shared/ui/RowMenu";
 
 const enc = encodeURIComponent;
 const memberPath = (id: string) => `/members/${enc(id)}`;
@@ -146,11 +147,11 @@ function SignalRow({ signal, onSignal, go }: { signal: Signal; onSignal: TodoBox
       trailing={(
         <span className="flex items-center gap-1">
           <IconButton size="sm" variant="ghost" aria-label={t("today.prep", { name })} icon={icon(NotebookPen)} onClick={go(prep)} />
-          <Menu label={t("today.signal_more", { name })} items={[
-            { key: "dismiss", label: t("today.skip"), onSelect: () => onSignal(signal, "dismiss") },
-            { key: "snooze", label: t("today.snooze"), onSelect: () => onSignal(signal, "snooze") },
+          <RowMenu label={t("today.signal_more", { name })} items={[
+            { key: "dismiss", label: t("today.skip"), leaves: true, onSelect: () => onSignal(signal, "dismiss") },
+            { key: "snooze", label: t("today.snooze"), leaves: true, onSelect: () => onSignal(signal, "snooze") },
             // 다룸·확인함은 그 표시가 있는 규칙에만(서버가 다른 규칙은 막는다).
-            ...(signal.ackLabel ? [{ key: "ack", label: signal.ackLabel, onSelect: () => onSignal(signal, "ack") }] : []),
+            ...(signal.ackLabel ? [{ key: "ack", label: signal.ackLabel, leaves: true, onSelect: () => onSignal(signal, "ack") }] : []),
             { key: "rule", label: t("today.rule_off"), href: "/settings/criteria" },
           ]} />
         </span>
