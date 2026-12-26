@@ -5,7 +5,7 @@ import { confirmReviewJoins, reviewKeys, type ReviewJoins } from "@/src/shared/a
 import { todayKeys } from "@/src/shared/api/signals";
 import { teamKeys } from "@/src/shared/api/team";
 import { useT, type MessageKey } from "@/src/shared/i18n";
-import { Button, useToast } from "@wooo-jin/ui";
+import { Button, useToast } from "@forgen-team/ui";
 
 const SOURCE_LABEL: Record<ReviewJoins["sourceKind"], MessageKey> = {
   meeting: "review.source.meeting",

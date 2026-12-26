@@ -4,7 +4,7 @@ import { cxKeys, getCXStatus, putCXSettings, type CXSettings, type CXSettingsInp
 import { useDemo } from "@/src/shared/api/demo";
 import { useT } from "@/src/shared/i18n";
 import { kstAgo } from "@/src/shared/lib/format";
-import { Button, List, ListRow, Section, Switch, TextField, useConfirm } from "@wooo-jin/ui";
+import { Button, List, ListRow, Section, Switch, TextField, useConfirm } from "@forgen-team/ui";
 import { LoadError, PageSkeleton } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";
 import { RouterLink } from "@/src/shared/ui/RouterLink";

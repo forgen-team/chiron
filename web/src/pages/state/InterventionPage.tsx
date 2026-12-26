@@ -7,7 +7,7 @@ import {
   deleteIntervention, getIntervention, stateKeys, updateIntervention,
   type Comparison, type ComparisonCell, type Intervention, type Windows,
 } from "@/src/shared/api/state";
-import { Badge, Button, EmptyState, List, ListRow, Section, Table, TextField, useConfirm, useToast, type TableColumn } from "@wooo-jin/ui";
+import { Badge, Button, EmptyState, List, ListRow, Section, Table, TextField, useConfirm, useToast, type TableColumn } from "@forgen-team/ui";
 import { LoadError, PageSkeleton } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";
 import { SaveError } from "@/src/shared/ui/SaveError";

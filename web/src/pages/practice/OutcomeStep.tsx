@@ -4,7 +4,7 @@ import { HoldNotice } from "@/src/pages/meetings/HoldNotice";
 import { sensitiveNotice } from "@/src/pages/members/labels";
 import { holdOf } from "@/src/shared/api/meetings";
 import type { PredictionHit, RehearsalView } from "@/src/shared/api/rehearsals";
-import { Button, EmptyState, Section, Skeleton, TextField } from "@wooo-jin/ui";
+import { Button, EmptyState, Section, Skeleton, TextField } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { Radio } from "@/src/shared/ui/Radio";
 import { SaveError } from "@/src/shared/ui/SaveError";

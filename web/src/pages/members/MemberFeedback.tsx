@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { EvidenceRows, MonthRows, TallyRow } from "@/src/pages/feedback/ResultLines";
 import { cxKeys, getCXMemberResult, getCXStatus } from "@/src/shared/api/cx";
 import type { Member } from "@/src/shared/api/team";
-import { Button, EmptyState, List, ListSkeleton, Section } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListSkeleton, Section } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { RouterLink } from "@/src/shared/ui/RouterLink";

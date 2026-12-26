@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ackPrinciples, getPrinciplesAck, teamKeys } from "@/src/shared/api/team";
-import { Button, Section } from "@wooo-jin/ui";
+import { Button, Section } from "@forgen-team/ui";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { PRINCIPLES } from "../members/labels";

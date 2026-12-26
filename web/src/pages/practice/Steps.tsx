@@ -5,7 +5,7 @@ import { ApiError } from "@/src/shared/api/client";
 import { findingsOf } from "@/src/shared/api/meetings";
 import type { Branch, BranchBasis, RehearsalView } from "@/src/shared/api/rehearsals";
 import { getAxes, teamKeys, type AxisCard } from "@/src/shared/api/team";
-import { Button, Section, Skeleton, TextField } from "@wooo-jin/ui";
+import { Button, Section, Skeleton, TextField } from "@forgen-team/ui";
 import { t, useT } from "@/src/shared/i18n";
 import { Radio } from "@/src/shared/ui/Radio";
 import { SaveError } from "@/src/shared/ui/SaveError";

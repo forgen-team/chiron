@@ -2,7 +2,7 @@ import type { MouseEvent } from "react";
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { isAllocatable, listMembers, teamKeys, type Member } from "@/src/shared/api/team";
-import { Button, EmptyState, LinkTabs } from "@wooo-jin/ui";
+import { Button, EmptyState, LinkTabs } from "@forgen-team/ui";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { Page, SECTION_KIND } from "@/src/shared/ui/Page";

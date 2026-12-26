@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Menu, type MenuEntry, type MenuItemDef, type MenuProps } from "@wooo-jin/ui";
+import { Menu, type MenuEntry, type MenuItemDef, type MenuProps } from "@forgen-team/ui";
 import { armFocusAfterRemoval } from "@/src/shared/lib/focusAfterRemoval";
 
 /** 고르면 이 행이 목록에서 빠질 수 있는 항목(보관·삭제·넘기기 등). */

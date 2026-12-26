@@ -8,7 +8,7 @@ import { t } from "@/src/shared/i18n";
 import {
   addPendingDelete, clearPendingAlive, isPendingAlive, markPendingAlive, onPendingDeletesChange, pendingDeletes, removePendingDelete,
 } from "@/src/shared/lib/pendingDeletes";
-import { TOAST_MS, useConfirm, useToast } from "@wooo-jin/ui";
+import { TOAST_MS, useConfirm, useToast } from "@forgen-team/ui";
 
 /** 이 탭이 되돌리기를 기다리는 삭제(팀원 id → 지금 바로 지우기). 페이지를 떠나면(pagehide) keepalive 로 마저 지운다. */
 const inFlight = new Map<string, () => void>();

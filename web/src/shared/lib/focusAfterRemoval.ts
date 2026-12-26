@@ -1,4 +1,4 @@
-import { deepActiveElement } from "@wooo-jin/ui";
+import { deepActiveElement } from "@forgen-team/ui";
 
 const ROW_MAIN = ".fg-row__main";
 // 행 본문이 누를 수 없는 줄(div)이면 행 안의 첫 조작 요소(⋯·행 버튼)로 간다.

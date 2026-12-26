@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { List, TodayBundle } from "@wooo-jin/ui";
+import { List, TodayBundle } from "@forgen-team/ui";
 
 /** 묶음당 보이는 행 수(행 최대 3). 넘치면 묶음 머리 "모두 보기". */
 export const BUNDLE_ROWS = 3;

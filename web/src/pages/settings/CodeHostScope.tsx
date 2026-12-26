@@ -5,7 +5,7 @@ import {
   CODE_HOST_CLOUD, CODE_HOST_NAME, catalogErrorKind, catalogState, codeHostKeys, findCatalog, refreshCatalog, upsertCatalog,
   type CatalogHost,
 } from "@/src/shared/api/codeHosts";
-import { Button, Checkbox, TextField } from "@wooo-jin/ui";
+import { Button, Checkbox, TextField } from "@forgen-team/ui";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { cn } from "@/src/shared/lib/cn";
 import { SaveError } from "@/src/shared/ui/SaveError";

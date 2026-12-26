@@ -7,7 +7,7 @@ import {
 } from "@/src/shared/api/portrait";
 import { getSlackStatus, isSlackUserId, slackKeys } from "@/src/shared/api/slack";
 import { getMember, teamKeys, type AxisCard } from "@/src/shared/api/team";
-import { Button, InlineMessage, Section, Select, Skeleton, TextField, useToast } from "@wooo-jin/ui";
+import { Button, InlineMessage, Section, Select, Skeleton, TextField, useToast } from "@forgen-team/ui";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { RouterLink } from "@/src/shared/ui/RouterLink";

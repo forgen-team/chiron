@@ -1,7 +1,7 @@
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import type { InterruptionKind, WorkStatus } from "@/src/shared/api/work";
-import { ListSkeleton } from "@wooo-jin/ui";
+import { ListSkeleton } from "@forgen-team/ui";
 import { t, useT } from "@/src/shared/i18n";
 
 /** 상태 이름(지금 언어 — 읽을 때마다 t(). 그리는 컴포넌트가 useT/useLang 으로 다시 그린다). 모양은 예전 그대로(팀원 화면도 쓴다). */

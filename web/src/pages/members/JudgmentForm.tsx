@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent } from "react";
 import type { JudgmentCreate } from "@/src/shared/api/judgment";
 import type { AxisCard, Polarity } from "@/src/shared/api/team";
-import { Button, RadioGroup, Section, Select, TextField } from "@wooo-jin/ui";
+import { Button, RadioGroup, Section, Select, TextField } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { POLARITY_OPTIONS, sensitiveNotice } from "./labels";

@@ -7,7 +7,7 @@ import { useT, type MessageKey } from "@/src/shared/i18n";
 import { dataKeys, exportHref, getRetention, resetAll, setRetention, type RawNotePolicy, type Retention } from "@/src/shared/api/data";
 import { listMembers, teamKeys } from "@/src/shared/api/team";
 import { kstDate } from "@/src/shared/lib/format";
-import { Button, List, ListRow, RadioGroup, Section, Select, Skeleton, useConfirm, useToast } from "@wooo-jin/ui";
+import { Button, List, ListRow, RadioGroup, Section, Select, Skeleton, useConfirm, useToast } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";
 import { SaveError } from "@/src/shared/ui/SaveError";

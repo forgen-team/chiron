@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { listBank, scenarioKeys, type NewScenario, type Scenario } from "@/src/shared/api/scenarios";
-import { Button, Checkbox, Chip, EmptyState, List, ListRow, ListSkeleton, Select, Sheet, TextField } from "@wooo-jin/ui";
+import { Button, Checkbox, Chip, EmptyState, List, ListRow, ListSkeleton, Select, Sheet, TextField } from "@forgen-team/ui";
 import { cn } from "@/src/shared/lib/cn";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { touchLink } from "@/src/shared/ui/links";

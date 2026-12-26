@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { AppProviders } from "@/src/app/App";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { List, ListRow } from "@wooo-jin/ui";
+import { List, ListRow } from "@forgen-team/ui";
 import { RowMenu } from "../RowMenu";
 
 // 31 G6·G7: ⋯ 에서 행을 빼는 항목(leaves)을 고르면 포커스가 body 로 떨어지지 않고 다음 행 → 이전 행 → 목록 머리로 간다.

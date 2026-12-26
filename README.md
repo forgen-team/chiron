@@ -33,7 +33,7 @@ The binaries are not signed or notarized by Apple. The Homebrew cask removes the
 | Node.js + npm | 22 (same as CI) | building the web UI |
 | macOS | standalone target; `make build` makes a universal binary (`make linux` for Linux) | running chiron on your own computer |
 | Claude Code CLI (`claude`) | run `claude` once in a terminal and log in | only the AI steps: evidence candidates from notes, practice, feedback drafts. Everything else — and `chiron --demo` — works without it |
-| Design packages `@wooo-jin/*` | vendored in `web/vendor/` | the web build — no registry token is needed |
+| Design packages `@forgen-team/*` | vendored in `web/vendor/` | the web build — no registry token is needed |
 
 ## Quick start
 

@@ -8,7 +8,7 @@ import {
 import { useT } from "@/src/shared/i18n";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 import { dayLabel } from "@/src/shared/lib/format";
-import { Button, EmptyState, List, ListRow, Section, Select, Table, TextField, useToast, type TableColumn } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, Section, Select, Table, TextField, useToast, type TableColumn } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { DayField } from "@/src/shared/ui/DayField";

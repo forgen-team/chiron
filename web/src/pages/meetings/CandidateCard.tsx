@@ -2,7 +2,7 @@ import { Children, useState, type ReactNode } from "react";
 import { GRADE_LABEL, evidenceKind, POLARITY_OPTIONS, polarityTag } from "@/src/pages/members/labels";
 import type { Candidate, Decision } from "@/src/shared/api/meetings";
 import type { Grade, Polarity } from "@/src/shared/api/team";
-import { Button, Select, TextField } from "@wooo-jin/ui";
+import { Button, Select, TextField } from "@forgen-team/ui";
 import { SwitchRow } from "@/src/shared/ui/SwitchRow";
 import { useT } from "@/src/shared/i18n";
 import { STATE_LABEL, sensitiveText } from "./labels";

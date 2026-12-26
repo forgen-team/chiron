@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Badge, Button, Checkbox, List, ListRow, Section, useToast } from "@wooo-jin/ui";
+import { Badge, Button, Checkbox, List, ListRow, Section, useToast } from "@forgen-team/ui";
 import { errorMessage } from "@/src/shared/api/client";
 import { promiseKeys, updatePromise, type PromisePatch, type TeamPromise } from "@/src/shared/api/promises";
 import type { CandidateCount } from "@/src/shared/api/signals";

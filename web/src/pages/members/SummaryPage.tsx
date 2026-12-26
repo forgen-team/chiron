@@ -6,7 +6,7 @@ import { getMemberSummary, judgmentKeys, type MemberSummary, type SummaryAxis, t
 import { useT } from "@/src/shared/i18n";
 import { kstDate } from "@/src/shared/lib/format";
 import { paren, quoted } from "@/src/shared/lib/quote";
-import { EmptyState, Section, Skeleton } from "@wooo-jin/ui";
+import { EmptyState, Section, Skeleton } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";
 import { CONFIDENCE_LABEL, evidenceKind, SOURCE_LABEL, polarityTag, conflictLabel, judgmentBasis, shortDate } from "./labels";

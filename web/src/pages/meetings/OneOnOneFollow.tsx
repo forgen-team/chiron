@@ -4,7 +4,7 @@ import { PrepSchedule } from "@/src/pages/prep/PrepSchedule";
 import type { MeetingView } from "@/src/shared/api/meetings";
 import type { MeetingTalk } from "@/src/shared/api/meetingTalk";
 import { getPrep, scenarioKeys } from "@/src/shared/api/scenarios";
-import { Button, Section, Skeleton, useToast } from "@wooo-jin/ui";
+import { Button, Section, Skeleton, useToast } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { useT } from "@/src/shared/i18n";
 import { GrowthKeep } from "./GrowthKeep";

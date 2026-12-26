@@ -3,7 +3,7 @@ import { activityKeys, getActivitySettings, type CodeHostKind } from "@/src/shar
 import {
   CODE_HOST_NAME, catalogErrorKind, catalogState, codeHostKeys, findCatalog, getCatalog, type CatalogAccount, type CatalogHost,
 } from "@/src/shared/api/codeHosts";
-import { List, ListRow, TextField } from "@wooo-jin/ui";
+import { List, ListRow, TextField } from "@forgen-team/ui";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 
 /** 후보 줄 수 */

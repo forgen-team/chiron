@@ -105,7 +105,7 @@ describe("standalone frame width (점검 C3)", () => {
     expect(frameContentWidth("wide")).toBe("wide");
     expect(frameContentWidth("reading")).toBe("reading");
     expect(frameContentWidth("full")).toBe("full"); // 키트가 상한 없음(1600)으로 둔다
-    expect(frameContentWidth("split")).toBeUndefined(); // 목록+상세(1440)는 키트 width="today"
+    expect(frameContentWidth("split")).toBeUndefined(); // 목록+상세(split)는 키트 width="today"
     expect(frameContentWidth(null)).toBeUndefined();
   });
 
@@ -117,12 +117,12 @@ describe("standalone frame width (점검 C3)", () => {
     expect(container.querySelector(".fg-frame")).toHaveClass("fg-frame--content-default");
   });
 
-  it("section screens share one kind (split, 1440), so moving between sections does not jump", async () => {
+  it("section screens share one kind (split, no cap since kit C-8 rev. 4), so moving between sections does not jump", async () => {
     stubApi({ "GET /members": () => ({ members: [] }) });
     const { container } = renderAt("/members");
     await screen.findByRole("heading", { level: 1, name: "팀원" });
     await waitFor(() => expect(container.querySelector(".fg-frame")).toHaveClass("fg-frame--today"));
     expect(container.querySelector(".fg-frame")).not.toHaveAttribute("data-content-width");
-    expect(screen.getByRole("region", { name: "팀원" })).toHaveStyle({ maxWidth: "var(--today-max-width, 1440px)" });
+    expect(screen.getByRole("region", { name: "팀원" }).style.maxWidth).toBe("");
   });
 });

@@ -7,7 +7,7 @@ import { MeetingStateCheck } from "@/src/pages/state/MeetingStateCheck";
 import type { MeetingItem, MeetingView, Outcome } from "@/src/shared/api/meetings";
 import type { MeetingTalk } from "@/src/shared/api/meetingTalk";
 import type { TypeRatio } from "@/src/shared/api/work";
-import { Button, Section, Skeleton, TextField } from "@wooo-jin/ui";
+import { Button, Section, Skeleton, TextField } from "@forgen-team/ui";
 import { DayField } from "@/src/shared/ui/DayField";
 import { LevelChoice } from "@/src/shared/ui/LevelChoice";
 import { LoadError } from "@/src/shared/ui/LoadState";

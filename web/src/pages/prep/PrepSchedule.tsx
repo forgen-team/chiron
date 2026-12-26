@@ -5,7 +5,7 @@ import { todayKeys } from "@/src/shared/api/signals";
 import { teamKeys } from "@/src/shared/api/team";
 import { kstDateTime, kstTime, storedDay } from "@/src/shared/lib/format";
 import { isPastDay } from "@/src/shared/lib/meetingDay";
-import { Button } from "@wooo-jin/ui";
+import { Button } from "@forgen-team/ui";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { DayField } from "@/src/shared/ui/DayField";
 import { useT } from "@/src/shared/i18n";

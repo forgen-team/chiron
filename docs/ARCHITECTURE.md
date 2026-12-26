@@ -437,7 +437,7 @@ This runs, in order:
 2. `go test ./...`
 3. in `web/`: `npm run typecheck`, `npm run lint`, `npm test` (Vitest)
 
-The Go suite does not need Node, the frontend build, or a Claude login; it runs with an empty `internal/webui/dist`. The frontend uses the design packages `@wooo-jin/*` (versions in `web/package.json`); `npm ci` in `web/` installs them before the frontend half of `make test` and `make build`. `go test ./...` alone is a complete check of the server side. The Go version is given in `go.mod`.
+The Go suite does not need Node, the frontend build, or a Claude login; it runs with an empty `internal/webui/dist`. The frontend uses the design packages `@forgen-team/*` (versions in `web/package.json`); `npm ci` in `web/` installs them before the frontend half of `make test` and `make build`. `go test ./...` alone is a complete check of the server side. The Go version is given in `go.mod`.
 
 Useful targets: `make build` (universal macOS binary in `dist/`), `make linux`, `make witems-web`, `make run` (`go run ./cmd/chiron`).
 

@@ -9,7 +9,7 @@ import {
 import { findingsOf } from "@/src/shared/api/meetings";
 import { reviewKeys } from "@/src/shared/api/review";
 import { teamKeys, type Hypothesis } from "@/src/shared/api/team";
-import { Button, EmptyState, InlineMessage, List, ListRow, ListSkeleton, Section, Sheet } from "@wooo-jin/ui";
+import { Button, EmptyState, InlineMessage, List, ListRow, ListSkeleton, Section, Sheet } from "@forgen-team/ui";
 import { t as tNow, useT, type MessageKey } from "@/src/shared/i18n";
 import { quoted } from "@/src/shared/lib/quote";
 import { SaveError } from "@/src/shared/ui/SaveError";

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import { getRehearsal, rehearsalKeys } from "@/src/shared/api/rehearsals";
-import { Button, EmptyState } from "@wooo-jin/ui";
+import { Button, EmptyState } from "@forgen-team/ui";
 import { LoadError, PageSkeleton } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";
 import { RouterLink } from "@/src/shared/ui/RouterLink";

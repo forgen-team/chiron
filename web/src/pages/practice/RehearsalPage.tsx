@@ -12,7 +12,7 @@ import {
 import { todayKeys } from "@/src/shared/api/signals";
 import { setImmersive } from "@/src/shared/config/runtime";
 import { useMediaQuery } from "@/src/shared/lib/useMediaQuery";
-import { Stepper, useConfirm, useToast } from "@wooo-jin/ui";
+import { Stepper, useConfirm, useToast } from "@forgen-team/ui";
 import { LoadError, PageSkeleton } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";
 import { STEPS } from "./labels";

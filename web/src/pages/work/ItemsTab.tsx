@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { errorMessage } from "@/src/shared/api/client";
 import { isAllocatable, type Member } from "@/src/shared/api/team";
 import { deleteWorkItem, listWorkItems, listWorkTypes, restoreWorkItem, updateWorkItem, workKeys, type WorkItem, type WorkItemInput, type WorkType } from "@/src/shared/api/work";
-import { EmptyState, IconButton, List, ListRow, Section, useToast } from "@wooo-jin/ui";
+import { EmptyState, IconButton, List, ListRow, Section, useToast } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { SaveError } from "@/src/shared/ui/SaveError";

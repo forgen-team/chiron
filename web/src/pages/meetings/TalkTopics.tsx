@@ -5,7 +5,7 @@ import { gapsText } from "@/src/shared/api/activity";
 import type { TeamPromise } from "@/src/shared/api/promises";
 import { getSlackStatus, slackKeys } from "@/src/shared/api/slack";
 import { promiseCheckKey, topicCheckKey, type MeetingTalk, type Topic, type TopicSection } from "@/src/shared/api/meetingTalk";
-import { Button, Checkbox, Section, TextField } from "@wooo-jin/ui";
+import { Button, Checkbox, Section, TextField } from "@forgen-team/ui";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { SourceMark } from "@/src/shared/ui/SourceMark";
 import { useT } from "@/src/shared/i18n";

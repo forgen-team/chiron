@@ -5,7 +5,7 @@ import { LevelPicker } from "@/src/pages/state/StateCheckForm";
 import type { Decision } from "@/src/shared/api/meetings";
 import type { ReviewCandidate, ReviewStateCandidate } from "@/src/shared/api/review";
 import type { Grade } from "@/src/shared/api/team";
-import { Button } from "@wooo-jin/ui";
+import { Button } from "@forgen-team/ui";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { cn } from "@/src/shared/lib/cn";
 import { quoted } from "@/src/shared/lib/quote";

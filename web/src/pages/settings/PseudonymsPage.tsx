@@ -9,7 +9,7 @@ import { useClaudeStatus } from "@/src/app/ClaudeStatusBanner";
 import { statusMessage, statusSteps } from "@/src/shared/api/client";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { kstDateTime } from "@/src/shared/lib/format";
-import { Button, EmptyState, List, ListRow, ListSkeleton, Section, Select, Sheet, Skeleton, TextField, useConfirm, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, ListSkeleton, Section, Select, Sheet, Skeleton, TextField, useConfirm, useToast } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";
 import { RouterLink } from "@/src/shared/ui/RouterLink";

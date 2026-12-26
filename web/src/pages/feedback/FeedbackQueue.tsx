@@ -8,7 +8,7 @@ import {
 import { t, useT } from "@/src/shared/i18n";
 import { kstDate } from "@/src/shared/lib/format";
 import { quoted } from "@/src/shared/lib/quote";
-import { Button, ReviewCard, Select, useToast, type ReviewStatus } from "@wooo-jin/ui";
+import { Button, ReviewCard, Select, useToast, type ReviewStatus } from "@forgen-team/ui";
 import { touchLink } from "@/src/shared/ui/links";
 import { PRLinks } from "./ResultLines";
 

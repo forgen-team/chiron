@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ackPrinciples, getPrinciplesAck, teamKeys } from "@/src/shared/api/team";
-import { IconButton, useToast } from "@wooo-jin/ui";
+import { IconButton, useToast } from "@forgen-team/ui";
 import { errorMessage } from "@/src/shared/api/client";
 import { useT } from "@/src/shared/i18n";
 import { touchLink } from "@/src/shared/ui/links";

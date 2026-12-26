@@ -3,7 +3,7 @@ import { calendarErrorText, calendarKeys, getCalendarStatus, putCalendarSettings
 import { todayKeys } from "@/src/shared/api/signals";
 import { useT } from "@/src/shared/i18n";
 import { kstAgo, kstDateTime, storedDay } from "@/src/shared/lib/format";
-import { List, ListRow, Section, Switch, useConfirm } from "@wooo-jin/ui";
+import { List, ListRow, Section, Switch, useConfirm } from "@forgen-team/ui";
 import { LoadError, PageSkeleton } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";
 import { SaveError } from "@/src/shared/ui/SaveError";

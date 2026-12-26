@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Badge, Section } from "@wooo-jin/ui";
+import { Badge, Section } from "@forgen-team/ui";
 import { PromiseAddForm, STATE_TONE, useLinkText, useStateText } from "@/src/pages/members/Promises";
 import { listMemberPromises, promiseKeys, type TeamPromise } from "@/src/shared/api/promises";
 import { t as tt, useT } from "@/src/shared/i18n";

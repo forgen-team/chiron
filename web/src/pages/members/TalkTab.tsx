@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { listMeetings, meetingKeys, type Meeting } from "@/src/shared/api/meetings";
 import { createRehearsal, listRehearsals, rehearsalKeys, type RehearsalSummary } from "@/src/shared/api/rehearsals";
 import { getPrep, scenarioKeys } from "@/src/shared/api/scenarios";
-import { Button, EmptyState, List, ListRow, ListSkeleton, Section, Sheet, TextField } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, ListSkeleton, Section, Sheet, TextField } from "@forgen-team/ui";
 import { t as tNow, useT, type MessageKey } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { RouterLink } from "@/src/shared/ui/RouterLink";

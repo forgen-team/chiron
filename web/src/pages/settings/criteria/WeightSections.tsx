@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { GRADE_LABEL } from "@/src/pages/members/labels";
 import { resetWeights, setStateRecency, setWeight, type GradeKey, type WeightSettings } from "@/src/shared/api/state";
-import { Button, List, ListRow, Section, TextField, useConfirm, useToast } from "@wooo-jin/ui";
+import { Button, List, ListRow, Section, TextField, useConfirm, useToast } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { Loaded, ReasonField, ReasonSheet, useEditParam, useTuningSave } from "./shared";

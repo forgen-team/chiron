@@ -1,10 +1,10 @@
 /*
- * chiron global styles — 토큰은 @wooo-jin/tokens, 부품 모양은 @wooo-jin/ui (순서 고정: 토큰 → 부품 CSS).
- * Witems 앱 모드에서는 @wooo-jin/postcss-shadow-scope 가 토큰·--seed-* 선언을 빼서 셸 값을 이어받는다(vite.witems.config.ts).
+ * chiron global styles — 토큰은 @forgen-team/tokens, 부품 모양은 @forgen-team/ui (순서 고정: 토큰 → 부품 CSS).
+ * Witems 앱 모드에서는 @forgen-team/postcss-shadow-scope 가 토큰·--seed-* 선언을 빼서 셸 값을 이어받는다(vite.witems.config.ts).
  * No web fonts: system UI (+ Pretendard if installed).
  */
-@import '@wooo-jin/tokens/tokens.css';
-@import '@wooo-jin/ui/all.css';
+@import '@forgen-team/tokens/tokens.css';
+@import '@forgen-team/ui/all.css';
 
 @tailwind base;
 @tailwind components;

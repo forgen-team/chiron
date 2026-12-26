@@ -4,7 +4,7 @@ import { getStatus } from "@/src/shared/api/client";
 import { useConnection } from "@/src/shared/api/connection";
 import { useT } from "@/src/shared/i18n";
 import { kstDate, kstDateTime, kstTime } from "@/src/shared/lib/format";
-import { Button, InlineMessage, useToastAvoid } from "@wooo-jin/ui";
+import { Button, InlineMessage, useToastAvoid } from "@forgen-team/ui";
 
 /** 끊긴 동안 서버가 돌아왔는지 다시 보는 간격. */
 export const RECONNECT_POLL_MS = 5_000;

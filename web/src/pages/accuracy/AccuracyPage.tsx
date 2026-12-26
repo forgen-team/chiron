@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { HIT_LABEL, hitOf, percent } from "@/src/pages/practice/labels";
 import { kstSlashDay } from "@/src/pages/today/todayFormat";
 import { getAccuracy, listRehearsals, rehearsalKeys, type Accuracy, type Rates, type RehearsalSummary } from "@/src/shared/api/rehearsals";
-import { Button, Chip, EmptyState, InlineMessage, List, ListRow, ListSkeleton, Section, Skeleton } from "@wooo-jin/ui";
+import { Button, Chip, EmptyState, InlineMessage, List, ListRow, ListSkeleton, Section, Skeleton } from "@forgen-team/ui";
 import { t, useT } from "@/src/shared/i18n";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 import { LoadError } from "@/src/shared/ui/LoadState";

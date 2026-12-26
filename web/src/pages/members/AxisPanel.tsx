@@ -3,7 +3,7 @@ import type { AxisCard, Evidence, Hypothesis, RetiredHypothesis } from "@/src/sh
 import { useT } from "@/src/shared/i18n";
 import { kstDate } from "@/src/shared/lib/format";
 import { paren, quoted } from "@/src/shared/lib/quote";
-import { Button, List, Section, Sheet, TextField } from "@wooo-jin/ui";
+import { Button, List, Section, Sheet, TextField } from "@forgen-team/ui";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { HypothesisBuildForm, type BuildActions } from "./HypothesisBuildForm";

@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { hours, STATUS_LABELS, workItemHref } from "@/src/pages/work/shared";
 import { isAllocatable, type Member } from "@/src/shared/api/team";
 import { getRatios, listWorkItems, listWorkTypes, workKeys, type WorkItem } from "@/src/shared/api/work";
-import { Button, EmptyState, List, ListRow, ListSkeleton, Section } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, ListSkeleton, Section } from "@forgen-team/ui";
 import { t as tNow, useT } from "@/src/shared/i18n";
 import { quoted } from "@/src/shared/lib/quote";
 import { LoadError } from "@/src/shared/ui/LoadState";

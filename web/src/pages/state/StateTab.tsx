@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { daysAgo, shortDate } from "@/src/pages/members/labels";
 import { SectionLink, useScreenParams } from "@/src/pages/members/screen";
 import { getMemberState, getTimeline, listInterventions, stateKeys, type Intervention, type MemberState, type Timeline } from "@/src/shared/api/state";
-import { Chip, EmptyState, List, ListRow, ListSkeleton, Section, Skeleton } from "@wooo-jin/ui";
+import { Chip, EmptyState, List, ListRow, ListSkeleton, Section, Skeleton } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { useT } from "@/src/shared/i18n";
 import { CheckHistory } from "./CheckHistory";

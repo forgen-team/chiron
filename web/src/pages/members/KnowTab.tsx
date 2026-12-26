@@ -6,7 +6,7 @@ import { insertIntoNextMeeting, targetMeeting } from "@/src/shared/api/feedbackD
 import { getPortrait, portraitKeys } from "@/src/shared/api/portrait";
 import { listMeetings, meetingKeys, updateMeeting } from "@/src/shared/api/meetings";
 import { scenarioKeys } from "@/src/shared/api/scenarios";
-import { Button, EmptyState, ErrorState, InlineMessage, List, ListRow, ListSkeleton, Section, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, ErrorState, InlineMessage, List, ListRow, ListSkeleton, Section, useToast } from "@forgen-team/ui";
 import { t as tNow, useT, type MessageKey } from "@/src/shared/i18n";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 import { WatchList } from "@/src/shared/ui/WhyLine";

@@ -11,7 +11,7 @@ import {
 import { calendarKeys, getCalendarStatus } from "@/src/shared/api/calendar";
 import { useConnection } from "@/src/shared/api/connection";
 import { getSlackStatus, slackKeys } from "@/src/shared/api/slack";
-import { Button, List, ListRow, ListSkeleton, Section, TextField, useConfirm } from "@wooo-jin/ui";
+import { Button, List, ListRow, ListSkeleton, Section, TextField, useConfirm } from "@forgen-team/ui";
 import { useT, type MessageKey, type Params } from "@/src/shared/i18n";
 import { cn } from "@/src/shared/lib/cn";
 import { kstDateTime } from "@/src/shared/lib/format";

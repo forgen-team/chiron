@@ -2,7 +2,7 @@ import type { FormEvent, ReactNode } from "react";
 import { useMutation, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { tuningKeys, type RuleParams } from "@/src/shared/api/state";
-import { Button, Sheet, Skeleton, TextField } from "@wooo-jin/ui";
+import { Button, Sheet, Skeleton, TextField } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { SaveError } from "@/src/shared/ui/SaveError";

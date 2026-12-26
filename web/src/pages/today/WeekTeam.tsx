@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Section } from "@wooo-jin/ui";
+import { Section } from "@forgen-team/ui";
 import type { FlowCell, WeekTeamRow } from "@/src/shared/api/week";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { cn } from "@/src/shared/lib/cn";

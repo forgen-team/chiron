@@ -4,7 +4,7 @@ import { requestLate, type CollectorStatus } from "@/src/shared/api/collector";
 import { getSlackFetch, requestSlackFetch, slackErrorText, slackKeys, type SlackFetchView } from "@/src/shared/api/slack";
 import { t, useT } from "@/src/shared/i18n";
 import { kstDateTime } from "@/src/shared/lib/format";
-import { Button } from "@wooo-jin/ui";
+import { Button } from "@forgen-team/ui";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { CollectorAgentNotice, lateText, useCollectorStatus, useLateTick } from "./CollectorAgent";
 

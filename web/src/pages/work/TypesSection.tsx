@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createWorkType, updateWorkType, workKeys, type WorkType } from "@/src/shared/api/work";
-import { Button, List, ListRow, Menu, Section, TextField, useToast } from "@wooo-jin/ui";
+import { Button, List, ListRow, Menu, Section, TextField, useToast } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { RowItem } from "@/src/shared/ui/RowItem";
 import { SaveError } from "@/src/shared/ui/SaveError";

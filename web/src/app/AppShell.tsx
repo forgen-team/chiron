@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { getWeek, weekKeys, weekTodoCount } from "@/src/shared/api/week";
 import { useT } from "@/src/shared/i18n";
-import { AppFrame, type AppFrameProps } from "@wooo-jin/ui";
+import { AppFrame, type AppFrameProps } from "@forgen-team/ui";
 import { toCommandItems, useCommandSpecs } from "./commands";
 import { NAV_ITEMS } from "./nav";
 import { RecordSheet } from "./RecordSheet";

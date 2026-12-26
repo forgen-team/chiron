@@ -3,7 +3,7 @@ import { getMeeting, meetingKeys } from "@/src/shared/api/meetings";
 import { getRehearsal, rehearsalKeys } from "@/src/shared/api/rehearsals";
 import { getSlackMember, slackKeys } from "@/src/shared/api/slack";
 import { kstSlashDay } from "@/src/pages/today/todayFormat";
-import { Section, Skeleton } from "@wooo-jin/ui";
+import { Section, Skeleton } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { inlineLink } from "@/src/shared/ui/links";
 import { LoadError } from "@/src/shared/ui/LoadState";

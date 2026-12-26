@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { reviewKeys } from "@/src/shared/api/review";
 import { todayKeys } from "@/src/shared/api/signals";
 import { confirmCandidate, discardCandidate, undoStateCandidate, type BasisMode, type StateCandidate } from "@/src/shared/api/state";
-import { Button, Section, TextField } from "@wooo-jin/ui";
+import { Button, Section, TextField } from "@forgen-team/ui";
 import { Radio } from "@/src/shared/ui/Radio";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { useT } from "@/src/shared/i18n";

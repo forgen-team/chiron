@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { errorMessage } from "@/src/shared/api/client";
 import { getToday, todayKeys, type TodayView } from "@/src/shared/api/signals";
 import { listMembers, teamKeys, updateMember, type Member } from "@/src/shared/api/team";
-import { Button, Checkbox, EmptyState, FilterPopover, IconButton, List, ListRow, ListSkeleton, Menu, SegmentedControl, SegmentedControlItem, Table, TextField, useToast, type MenuItemDef, type TableColumn } from "@wooo-jin/ui";
+import { Button, Checkbox, EmptyState, FilterPopover, IconButton, List, ListRow, ListSkeleton, Menu, SegmentedControl, SegmentedControlItem, Table, TextField, useToast, type MenuItemDef, type TableColumn } from "@forgen-team/ui";
 import { t as tNow, useT } from "@/src/shared/i18n";
 import { DemoHint } from "@/src/shared/ui/DemoHint";
 import { LoadError } from "@/src/shared/ui/LoadState";

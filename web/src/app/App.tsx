@@ -17,7 +17,7 @@ import { CriteriaPage } from "@/src/pages/settings/CriteriaPage";
 import { QuestionBankPage } from "@/src/pages/settings/questions/QuestionBankPage";
 import { SlackPage } from "@/src/pages/settings/SlackPage";
 import { InterventionPage } from "@/src/pages/state/InterventionPage";
-import { FeedbackProvider, UIProvider } from "@wooo-jin/ui";
+import { FeedbackProvider, UIProvider } from "@forgen-team/ui";
 import { ApiError, ServerUnreachableError, type AIStatus } from "@/src/shared/api/client";
 import { LangProvider, useLang } from "@/src/shared/i18n";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
@@ -87,7 +87,7 @@ interface AppProvidersProps {
 }
 
 /**
- * Query client + 화면 언어(LangProvider: 서버 /v1/status 의 lang 을 따른다) + @wooo-jin/ui 공급자 — 단독판과 Witems mount(S0-2)가 함께 쓴다.
+ * Query client + 화면 언어(LangProvider: 서버 /v1/status 의 lang 을 따른다) + @forgen-team/ui 공급자 — 단독판과 Witems mount(S0-2)가 함께 쓴다.
  * 부품 링크(ListRow href 등)는 React Router 로 이동하고(RouterLink), useConfirm·useToast 는 FeedbackProvider 가 띄운다.
  */
 export function AppProviders({ inShell = false, portalRoot = null, children }: AppProvidersProps) {

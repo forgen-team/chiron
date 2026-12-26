@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type RefObject } from "react";
 import type { SlackPerson } from "@/src/shared/api/slack";
 import type { JobFamily, Member } from "@/src/shared/api/team";
-import { Button, Checkbox, Select, Sheet, TextField } from "@wooo-jin/ui";
+import { Button, Checkbox, Select, Sheet, TextField } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { touchLink } from "@/src/shared/ui/links";

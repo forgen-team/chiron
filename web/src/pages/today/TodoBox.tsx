@@ -3,7 +3,7 @@ import { Activity, NotebookPen, Pencil } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { openSignalCount, quietRows, splitPlanned, todoTotal, type QuietRow, type Signal, type SignalAction, type TodayView } from "@/src/shared/api/signals";
 import { useT } from "@/src/shared/i18n";
-import { IconButton, ListRow, TodaySection } from "@wooo-jin/ui";
+import { IconButton, ListRow, TodaySection } from "@forgen-team/ui";
 import { portraitMeta, usePortraitSummaries } from "../members/Portrait";
 import { Bundle } from "./Bundle";
 import { kstSlashDay, slashDay } from "./todayFormat";

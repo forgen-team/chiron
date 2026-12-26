@@ -7,7 +7,7 @@ import {
 import { errorMessage } from "@/src/shared/api/client";
 import type { SlackPerson } from "@/src/shared/api/slack";
 import { createMember, getMember, teamKeys, type Member } from "@/src/shared/api/team";
-import { Button, Checkbox, Sheet } from "@wooo-jin/ui";
+import { Button, Checkbox, Sheet } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { cn } from "@/src/shared/lib/cn";
 import { touchLink } from "@/src/shared/ui/links";

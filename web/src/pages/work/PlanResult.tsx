@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Member } from "@/src/shared/api/team";
 import { fixBundle, fixPlan, simulate, simulateBundle, workKeys, type BundleOption, type BundlePlan, type Plan, type PlanRow } from "@/src/shared/api/work";
-import { Button, InlineMessage, List, ListRow, RadioGroup, Section, Sheet, useToast } from "@wooo-jin/ui";
+import { Button, InlineMessage, List, ListRow, RadioGroup, Section, Sheet, useToast } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { SaveError } from "@/src/shared/ui/SaveError";

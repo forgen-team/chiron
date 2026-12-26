@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { listMembers, teamKeys, type Member } from "@/src/shared/api/team";
-import type { CommandItem } from "@wooo-jin/ui";
+import type { CommandItem } from "@forgen-team/ui";
 import { getLang, tIn, useLang, type Lang, type MessageKey } from "@/src/shared/i18n";
 import { memberIdIn } from "./pageActions";
 
