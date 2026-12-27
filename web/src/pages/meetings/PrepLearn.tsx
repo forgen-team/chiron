@@ -12,7 +12,7 @@ import {
   addPrepItem, removePrepItem, replacePrepItem, reselectPrep, scenarioKeys, type PrepResult,
 } from "@/src/shared/api/scenarios";
 import type { AxisCard } from "@/src/shared/api/team";
-import { Button, EmptyState, ListSkeleton, Section, useConfirm, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, ListSkeleton, Section, useConfirm, useToast } from "@forgen-team/ui";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { useT } from "@/src/shared/i18n";
 

@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { fromISODay, toISODay, Skeleton, type CalendarDay } from "@wooo-jin/ui";
+import { fromISODay, toISODay, Skeleton, type CalendarDay } from "@forgen-team/ui";
 import { DayField } from "@/src/shared/ui/DayField";
 import { EvidenceForm } from "@/src/pages/members/EvidenceForm";
 import { JudgmentForm } from "@/src/pages/members/JudgmentForm";

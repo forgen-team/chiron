@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { listMembers, teamKeys, type Member } from "@/src/shared/api/team";
 import { useT } from "@/src/shared/i18n";
-import { Button, EmptyState, List, ListRow, ListSkeleton, Sheet, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, ListSkeleton, Sheet, useToast } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { RECORD_KINDS, RecordForm, type RecordKind } from "./RecordForms";
 

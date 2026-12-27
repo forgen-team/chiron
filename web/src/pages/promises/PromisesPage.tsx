@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { EmptyState, ListSkeleton } from "@wooo-jin/ui";
+import { EmptyState, ListSkeleton } from "@forgen-team/ui";
 import { listPromises, promiseKeys } from "@/src/shared/api/promises";
 import { useT } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";

@@ -1,7 +1,7 @@
 import { KIND_LABEL, shareText, tallyMeta, type CXEvidence, type CXMonth, type CXTally } from "@/src/shared/api/cx";
 import { getLang, useT } from "@/src/shared/i18n";
 import { kstDate } from "@/src/shared/lib/format";
-import { EmptyState, List, ListRow } from "@wooo-jin/ui";
+import { EmptyState, List, ListRow } from "@forgen-team/ui";
 import { touchLink } from "@/src/shared/ui/links";
 
 /**

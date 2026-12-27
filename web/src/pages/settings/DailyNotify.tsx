@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { List, ListRow, ListSkeleton, Section, Switch, useToast } from "@wooo-jin/ui";
+import { List, ListRow, ListSkeleton, Section, Switch, useToast } from "@forgen-team/ui";
 import { getNotifySettings, notifyKeys, putNotifySettings } from "@/src/shared/api/notify";
 import { useT } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";

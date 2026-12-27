@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { deepActiveElement } from "@wooo-jin/ui";
+import { deepActiveElement } from "@forgen-team/ui";
 import { prepareFocusAfterRemoval } from "../focusAfterRemoval";
 
 /** Witems 셸 모양: 셸 틀(바깥 문서)에 h1·main, 앱은 main 안 Shadow root 에 목록만(앱은 h1 을 그리지 않는다). */

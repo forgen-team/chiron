@@ -5,7 +5,7 @@ import {
   type SlackPerson, type SlackPersonView, type SlackSuggestion,
 } from "@/src/shared/api/slack";
 import { useDemo } from "@/src/shared/api/demo";
-import { Button, EmptyState, List, ListRow, TextField } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, TextField } from "@forgen-team/ui";
 import { t as tNow, useT } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { SlackFetchNow } from "../settings/SlackFetchNow";

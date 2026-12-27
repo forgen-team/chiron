@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getStatus, recheckStatus, statusMessage, statusSteps, type AIStatus } from "@/src/shared/api/client";
 import { useT } from "@/src/shared/i18n";
-import { Badge, Button, InlineMessage } from "@wooo-jin/ui";
+import { Badge, Button, InlineMessage } from "@forgen-team/ui";
 import { inlineLink } from "@/src/shared/ui/links";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 

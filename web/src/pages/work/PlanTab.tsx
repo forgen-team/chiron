@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Member } from "@/src/shared/api/team";
 import { listWorkItems, listWorkTypes, workKeys, type WorkItem, type WorkType } from "@/src/shared/api/work";
-import { Button, Chip, EmptyState, IconButton, Section, Select, TextField } from "@wooo-jin/ui";
+import { Button, Chip, EmptyState, IconButton, Section, Select, TextField } from "@forgen-team/ui";
 import { DayField } from "@/src/shared/ui/DayField";
 import { X } from "lucide-react";
 import { useT } from "@/src/shared/i18n";

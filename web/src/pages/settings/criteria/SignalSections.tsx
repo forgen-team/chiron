@@ -5,7 +5,7 @@ import {
   type Preset, type RuleRow, type SignalSettings,
 } from "@/src/shared/api/state";
 import type { Member } from "@/src/shared/api/team";
-import { Button, Chip, EmptyState, List, ListRow, Section, Select, Skeleton, Switch, TextField, useConfirm, useToast } from "@wooo-jin/ui";
+import { Button, Chip, EmptyState, List, ListRow, Section, Select, Skeleton, Switch, TextField, useConfirm, useToast } from "@forgen-team/ui";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { SaveError } from "@/src/shared/ui/SaveError";

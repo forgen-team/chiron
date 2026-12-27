@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { activityKeys, activityLine, gapsText, getActivity, sourceName, ACTIVITY_SOURCES, type ActivitySource } from "@/src/shared/api/activity";
 import type { Member } from "@/src/shared/api/team";
-import { Button, List, ListRow, ListSkeleton, Section } from "@wooo-jin/ui";
+import { Button, List, ListRow, ListSkeleton, Section } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { cn } from "@/src/shared/lib/cn";
 import { LoadError } from "@/src/shared/ui/LoadState";

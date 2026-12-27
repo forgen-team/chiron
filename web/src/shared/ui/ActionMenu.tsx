@@ -1,7 +1,7 @@
 import { Check, Download, NotebookPen, Pencil, PencilLine, Plus, Printer, Settings, Trash2, UserMinus, type LucideIcon } from "lucide-react";
 import type { ResolvedAction } from "@/src/app/pageActionsContext";
 import { useState } from "react";
-import { PageActions, useToastAvoid, type AppAction } from "@wooo-jin/ui";
+import { PageActions, useToastAvoid, type AppAction } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 
 /** 셸 아이콘 이름(lucide kebab-case) → 그림. 셸 APP_NAV_ICONS 와 같은 이름만 쓴다. */

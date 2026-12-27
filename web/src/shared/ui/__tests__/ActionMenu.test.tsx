@@ -2,12 +2,12 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import type { ResolvedAction } from "@/src/app/pageActionsContext";
-import { UIProvider } from "@wooo-jin/ui";
+import { UIProvider } from "@forgen-team/ui";
 
 // 토스트 회피 등록을 엿본다(실제 동작은 그대로 둔다).
 const avoid = vi.hoisted(() => vi.fn());
-vi.mock("@wooo-jin/ui", async (orig) => {
-  const kit = await orig<typeof import("@wooo-jin/ui")>();
+vi.mock("@forgen-team/ui", async (orig) => {
+  const kit = await orig<typeof import("@forgen-team/ui")>();
   return { ...kit, useToastAvoid: (el: HTMLElement | null, side: string) => { avoid(el, side); kit.useToastAvoid(el as HTMLElement, side as never); } };
 });
 import { RouterLink } from "../RouterLink";

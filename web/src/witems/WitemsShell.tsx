@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { CommandPalette } from "@wooo-jin/ui";
+import { CommandPalette } from "@forgen-team/ui";
 import { toCommandItems, useCommandSpecs } from "@/src/app/commands";
 import { onSettingsScreen, settingsLabel } from "@/src/app/pageActions";
 import { useResolvedPageActions } from "@/src/app/pageActionsContext";

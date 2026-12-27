@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LinkTabs } from "@wooo-jin/ui";
+import { LinkTabs } from "@forgen-team/ui";
 import { enteredFrom } from "@/src/app/sections";
 import type { ScrollState } from "@/src/app/scrollMemory";
 import { useT, type MessageKey } from "@/src/shared/i18n";

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { errorMessage } from "@/src/shared/api/client";
 import type { Finding } from "@/src/shared/api/meetings";
 import { addException, addPseudonym, getPseudonyms, pseudonymKeys } from "@/src/shared/api/pseudonyms";
-import { Button } from "@wooo-jin/ui";
+import { Button } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 
 interface HoldNoticeProps {

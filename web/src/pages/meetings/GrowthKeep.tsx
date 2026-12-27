@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Badge, Button, Section, useToast } from "@wooo-jin/ui";
+import { Badge, Button, Section, useToast } from "@forgen-team/ui";
 import { addGrowthNote, getGrowth, growthKeys } from "@/src/shared/api/growth";
 import { errorMessage } from "@/src/shared/api/client";
 import { useT } from "@/src/shared/i18n";

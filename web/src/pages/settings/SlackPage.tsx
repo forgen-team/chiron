@@ -12,7 +12,7 @@ import {
 import { isWitems } from "@/src/shared/config/runtime";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { kstAgo, kstDateTime } from "@/src/shared/lib/format";
-import { Button, EmptyState, List, ListRow, Menu, Section, Sheet, Switch, TextField, useConfirm } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, Menu, Section, Sheet, Switch, TextField, useConfirm } from "@forgen-team/ui";
 import { touchLink } from "@/src/shared/ui/links";
 import { SlackFetchNow } from "./SlackFetchNow";
 import { LoadError, PageSkeleton } from "@/src/shared/ui/LoadState";

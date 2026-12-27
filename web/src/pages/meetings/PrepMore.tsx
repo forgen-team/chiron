@@ -11,7 +11,7 @@ import { getMemberState, stateKeys } from "@/src/shared/api/state";
 import type { AxisCard, Member } from "@/src/shared/api/team";
 import type { TypeRatio } from "@/src/shared/api/work";
 import { storedDay } from "@/src/shared/lib/format";
-import { Button, List, ListRow, Section } from "@wooo-jin/ui";
+import { Button, List, ListRow, Section } from "@forgen-team/ui";
 import { touchLink } from "@/src/shared/ui/links";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 import { useT } from "@/src/shared/i18n";

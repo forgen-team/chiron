@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getReflectSettings, reflectKeys, setReflectHypothesisDays } from "@/src/shared/api/reflect";
-import { Button, Section, TextField, useToast } from "@wooo-jin/ui";
+import { Button, Section, TextField, useToast } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { Loaded, ReasonField } from "./shared";

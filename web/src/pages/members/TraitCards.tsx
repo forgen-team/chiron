@@ -4,7 +4,7 @@ import { errorMessage } from "@/src/shared/api/client";
 import { addHypothesis, setHypothesisRetired, teamKeys, type AxisCard, type Confidence, type Hypothesis } from "@/src/shared/api/team";
 import { addPrepItem, getPrep, listBank, scenarioKeys, type Scenario } from "@/src/shared/api/scenarios";
 import { getPortrait, portraitKeys, type PortraitTrait } from "@/src/shared/api/portrait";
-import { Button, InlineMessage, TextField, useToast } from "@wooo-jin/ui";
+import { Button, InlineMessage, TextField, useToast } from "@forgen-team/ui";
 import { t as tNow, useT } from "@/src/shared/i18n";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 import { WhyLine } from "@/src/shared/ui/WhyLine";

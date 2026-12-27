@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import type { AxisCard, EvidenceCreate, Grade, Mode, Polarity, Stance } from "@/src/shared/api/team";
-import { Button, fromISODay, RadioGroup, Select, TextField, toISODay, type CalendarDay } from "@wooo-jin/ui";
+import { Button, fromISODay, RadioGroup, Select, TextField, toISODay, type CalendarDay } from "@forgen-team/ui";
 import { t, useT, type MessageKey } from "@/src/shared/i18n";
 import { DayField } from "@/src/shared/ui/DayField";
 import { SaveError } from "@/src/shared/ui/SaveError";

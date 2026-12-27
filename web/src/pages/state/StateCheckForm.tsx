@@ -2,7 +2,7 @@ import { useEffect, useId, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { todayInput } from "@/src/pages/members/labels";
 import { createChecks, type BasisMode, type ChecksInput, type StateCheck } from "@/src/shared/api/state";
-import { Button, Section, TextField } from "@wooo-jin/ui";
+import { Button, Section, TextField } from "@forgen-team/ui";
 import { LevelChoice } from "@/src/shared/ui/LevelChoice";
 import { Radio } from "@/src/shared/ui/Radio";
 import { SaveError } from "@/src/shared/ui/SaveError";

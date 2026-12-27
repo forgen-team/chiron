@@ -26,17 +26,16 @@ describe("Page", () => {
     expect(screen.getByRole("link", { name: "chiron 설정" })).toHaveAttribute("href", "/settings");
   });
 
-  it("split (list+detail·sections) stops at the kit's 1440, on the frame line standalone, one shell frame in Witems (owner 2026-12-02: no start-line jump between screens)", () => {
+  it("split (list+detail·sections) fills the app area from its left edge, standalone and in Witems (kit C-8 rev. 4, ui beta.49: one frame = the whole app area)", () => {
     renderPage({ kind: "split" });
     const region = screen.getByRole("region");
-    expect(region.style.maxWidth).toBe("var(--today-max-width, 1440px)");
-    expect(region.className).toContain("mr-auto");
+    expect(region.style.maxWidth).toBe("");
+    expect(region.className).not.toContain("mx-auto");
     setWitemsRuntime({ apiBase: "/apps-api/chiron/", portal: document.body, setTitle: vi.fn() });
     renderPage({ kind: "split", title: "오늘" });
     const shell = screen.getByRole("region", { name: "오늘" });
-    expect(shell.style.maxWidth).toBe("var(--today-max-width, 1440px)");
+    expect(shell.style.maxWidth).toBe("");
     expect(shell.className).not.toContain("mx-auto");
-    expect(shell.className).toContain("fg-shell-frame");
   });
 
   it("canvas has no max width", () => {

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { PrepContext } from "@/src/shared/api/scenarios";
-import { Button } from "@wooo-jin/ui";
+import { Button } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { KIND_SHORT } from "./labels";
 import { stateCheckLine } from "./PrepContextLines";

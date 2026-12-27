@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Switch } from "@wooo-jin/ui";
+import { Switch } from "@forgen-team/ui";
 import { cn } from "@/src/shared/lib/cn";
 
 interface SwitchRowProps {
@@ -16,7 +16,7 @@ interface SwitchRowProps {
 /** 레이블 + 스위치 한 줄(켜기·끄기는 체크박스 대신 Switch). */
 export function SwitchRow({ label, checked, onChange, disabled, className, labelClassName = "text-sm font-medium text-fg" }: SwitchRowProps) {
   const labelId = useId();
-  // @wooo-jin/ui Switch(SEED)는 숨은 input 의 id 를 스스로 정하므로 레이블은 aria-labelledby 로 잇는다.
+  // @forgen-team/ui Switch(SEED)는 숨은 input 의 id 를 스스로 정하므로 레이블은 aria-labelledby 로 잇는다.
   return (
     <div className={cn("flex min-h-touch items-center justify-between gap-3", className)}>
       <span id={labelId} className={cn("min-w-0 flex-1", labelClassName)}>{label}</span>

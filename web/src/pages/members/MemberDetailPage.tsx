@@ -6,7 +6,7 @@ import { StateTab } from "@/src/pages/state/StateTab";
 import { errorMessage } from "@/src/shared/api/client";
 import { getToday, todayKeys } from "@/src/shared/api/signals";
 import { getAxes, getMember, teamKeys, updateMember, type Member } from "@/src/shared/api/team";
-import { Badge, Button, EmptyState, ListSkeleton, Skeleton, useToast } from "@wooo-jin/ui";
+import { Badge, Button, EmptyState, ListSkeleton, Skeleton, useToast } from "@forgen-team/ui";
 import { enteredFrom } from "@/src/app/sections";
 import { useT } from "@/src/shared/i18n";
 import { inlineLink } from "@/src/shared/ui/links";

@@ -7,7 +7,7 @@ import { dayLabel, kstAgo, kstDate, storedFullDay } from "@/src/shared/lib/forma
 import { nextMeetingText } from "@/src/shared/lib/meetingDay";
 import { READY_STATUS, stubApi } from "@/src/test-utils/fakeApi";
 import { renderApp } from "@/src/test-utils/renderApp";
-import { filterCommands } from "@wooo-jin/ui";
+import { filterCommands } from "@forgen-team/ui";
 import { backfillStepResult } from "@/src/shared/api/activity";
 import { ruleSummary } from "@/src/pages/settings/criteria/rules";
 import { ooCounts } from "@/src/pages/today/todayFormat";

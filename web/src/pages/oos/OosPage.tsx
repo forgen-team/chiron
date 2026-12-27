@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { EmptyState, ErrorState, List, ListRow, ListSkeleton, Section, type BadgeTone } from "@wooo-jin/ui";
+import { EmptyState, ErrorState, List, ListRow, ListSkeleton, Section, type BadgeTone } from "@forgen-team/ui";
 import { errorMessage } from "@/src/shared/api/client";
 import { getWeek, weekKeys, type WeekOneOnOne, type WeekTeamRow, type WeekView } from "@/src/shared/api/week";
 import { useT, type MessageKey } from "@/src/shared/i18n";

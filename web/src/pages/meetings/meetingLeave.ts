@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useBlocker } from "react-router-dom";
-import { useConfirm } from "@wooo-jin/ui";
+import { useConfirm } from "@forgen-team/ui";
 import type { MeetingItem } from "@/src/shared/api/meetings";
 import { witemsRuntime } from "@/src/shared/config/runtime";
 import { t as tNow } from "@/src/shared/i18n";

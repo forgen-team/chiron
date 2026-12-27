@@ -7,7 +7,7 @@ import { errorMessage } from "@/src/shared/api/client";
 import { cxKeys, getCXStatus, listCXFeatures, listCXFeedback, suggestCX } from "@/src/shared/api/cx";
 import { findingsOf } from "@/src/shared/api/meetings";
 import { useT, type MessageKey } from "@/src/shared/i18n";
-import { Button, EmptyState, LinkTabs, ListSkeleton, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, LinkTabs, ListSkeleton, useToast } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { Page, SECTION_KIND } from "@/src/shared/ui/Page";
 import { RouterLink } from "@/src/shared/ui/RouterLink";

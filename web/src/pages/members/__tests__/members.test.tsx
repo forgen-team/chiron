@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { useLocation } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { TOAST_MS } from "@wooo-jin/ui";
+import { TOAST_MS } from "@forgen-team/ui";
 import { renderApp } from "@/src/test-utils/renderApp";
 import type { TodayView } from "@/src/shared/api/signals";
 import type { AxisCard, Member } from "@/src/shared/api/team";

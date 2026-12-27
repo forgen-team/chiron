@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { overrideCheck, setCheckExcluded, type BasisMode, type StateCheck } from "@/src/shared/api/state";
 import { storedDay } from "@/src/shared/lib/format";
-import { Button, EmptyState, List, Menu, TextField, type MenuItemDef } from "@wooo-jin/ui";
+import { Button, EmptyState, List, Menu, TextField, type MenuItemDef } from "@forgen-team/ui";
 import { cn } from "@/src/shared/lib/cn";
 import { Radio } from "@/src/shared/ui/Radio";
 import { RowItem } from "@/src/shared/ui/RowItem";

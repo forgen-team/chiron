@@ -14,7 +14,7 @@ import { confirmCandidate, discardCandidate, undoStateCandidate } from "@/src/sh
 import { getAxes, listMembers, teamKeys } from "@/src/shared/api/team";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { useMediaQuery } from "@/src/shared/lib/useMediaQuery";
-import { Button, Chip, EmptyState, FilterPopover, LinkTabs, ListSkeleton, Select, useToast } from "@wooo-jin/ui";
+import { Button, Chip, EmptyState, FilterPopover, LinkTabs, ListSkeleton, Select, useToast } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { Page, SECTION_KIND } from "@/src/shared/ui/Page";
 import { JoinsNotices } from "./JoinsNotices";

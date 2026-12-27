@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Button, DateField, fromISODay, toISODay, useUI, type CalendarDay } from "@wooo-jin/ui";
+import { Button, DateField, fromISODay, toISODay, useUI, type CalendarDay } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { cn } from "@/src/shared/lib/cn";
 

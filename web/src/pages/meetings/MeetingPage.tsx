@@ -14,7 +14,7 @@ import { getMeeting, holdOf, meetingKeys, type MeetingView } from "@/src/shared/
 import { getPrep, scenarioKeys, type PrepResult } from "@/src/shared/api/scenarios";
 import { getAxes, getMember, teamKeys, type AxisCard, type Member } from "@/src/shared/api/team";
 import { getRatios, workKeys } from "@/src/shared/api/work";
-import { LinkTabs, Skeleton, useConfirm, useToast } from "@wooo-jin/ui";
+import { LinkTabs, Skeleton, useConfirm, useToast } from "@forgen-team/ui";
 import { Check } from "lucide-react";
 import { touchLink } from "@/src/shared/ui/links";
 import { LoadError } from "@/src/shared/ui/LoadState";

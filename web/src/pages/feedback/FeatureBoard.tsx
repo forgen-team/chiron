@@ -7,7 +7,7 @@ import {
 } from "@/src/shared/api/cx";
 import { t, useT } from "@/src/shared/i18n";
 import { kstDate } from "@/src/shared/lib/format";
-import { Button, EmptyState, List, ListDetail, ListRow, ListSkeleton, Section, Select, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListDetail, ListRow, ListSkeleton, Section, Select, useToast } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { EvidenceRows, MonthRows, TallyRow } from "./ResultLines";
 import { armFocusAfterRemoval } from "@/src/shared/lib/focusAfterRemoval";
@@ -34,7 +34,6 @@ export function FeatureBoard({ features, item, hrefOf, onClose }: {
   );
   return (
     <ListDetail list={list} onClose={onClose} detailTitle={open?.title}
-      placeholder={<EmptyState title={t("feedback.pick")} />}
       detail={item ? <FeatureDetail id={item} features={features} /> : undefined} />
   );
 }

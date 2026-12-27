@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Button } from "@wooo-jin/ui";
+import { Button } from "@forgen-team/ui";
 import { RouterLink } from "@/src/shared/ui/RouterLink";
 
 /** 주소 검색값 도우미: 필터는 replace, 탭·시트·패널 열기는 push. */

@@ -37,7 +37,7 @@ afterEach(() => {
   resetConnection(); // 서버 연결 상태(모듈 전역)가 다음 테스트로 새지 않게
 });
 
-// @wooo-jin/ui(SEED) 가 쓰는데 jsdom 에 없는 것들 — 디자인 패키지 test/setup.ts 와 같다
+// @forgen-team/ui(SEED) 가 쓰는데 jsdom 에 없는 것들 — 디자인 패키지 test/setup.ts 와 같다
 class ResizeObserverStub { observe() {} unobserve() {} disconnect() {} }
 (globalThis as unknown as { ResizeObserver: typeof ResizeObserverStub }).ResizeObserver ??= ResizeObserverStub;
 (Element.prototype as unknown as { scrollIntoView: () => void }).scrollIntoView ??= () => {};

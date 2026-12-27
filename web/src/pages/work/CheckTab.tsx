@@ -3,7 +3,7 @@ import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/rea
 import type { Member } from "@/src/shared/api/team";
 import { createEstimateReview, getCoverage, getRatios, workKeys, type Coverage, type CoverageGroup, type TypeRatio } from "@/src/shared/api/work";
 import { kstDate } from "@/src/shared/lib/format";
-import { Button, EmptyState, InlineMessage, List, ListRow, Section, Select, TextField, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, InlineMessage, List, ListRow, Section, Select, TextField, useToast } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { SaveError } from "@/src/shared/ui/SaveError";

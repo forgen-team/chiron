@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MEMBER } from "@/src/pages/members/__tests__/fixtures";
 import type { Member } from "@/src/shared/api/team";
-import { filterCommands } from "@wooo-jin/ui";
+import { filterCommands } from "@forgen-team/ui";
 import { buildCommands, commandMembers, toCommandItems } from "../commands";
 
 const member = (id: string, extra: Partial<Member> = {}): Member => ({ ...MEMBER, id, displayName: `이름${id}`, ...extra });

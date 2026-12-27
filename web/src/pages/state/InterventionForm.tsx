@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { todayInput } from "@/src/pages/members/labels";
 import { createIntervention, stateKeys, type Intervention, type InterventionKind } from "@/src/shared/api/state";
-import { Button, Section, Select, TextField } from "@wooo-jin/ui";
+import { Button, Section, Select, TextField } from "@forgen-team/ui";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { DayField } from "@/src/shared/ui/DayField";
 import { useT } from "@/src/shared/i18n";

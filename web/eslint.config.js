@@ -3,10 +3,10 @@ import tseslint from "typescript-eslint";
 import reactPlugin from "eslint-plugin-react";
 import reactHooksPlugin from "eslint-plugin-react-hooks";
 import unicornPlugin from "eslint-plugin-unicorn";
-import forgen from "@wooo-jin/eslint-plugin";
+import forgen from "@forgen-team/eslint-plugin";
 
 // Ported from @witems/config/eslint/flat.js (same rules, browser-only app).
-// @wooo-jin/eslint-plugin(디자인 규칙)은 옮기는 동안 warn — 경고를 줄여 간 뒤 recommended(error)로 올린다.
+// @forgen-team/eslint-plugin(디자인 규칙)은 옮기는 동안 warn — 경고를 줄여 간 뒤 recommended(error)로 올린다.
 const forgenWarn = forgen.configs.recommended.map((config) => ({
   ...config,
   files: ["src/**/*.{ts,tsx}"],

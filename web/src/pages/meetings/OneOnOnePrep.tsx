@@ -7,7 +7,7 @@ import type { MeetingItem, MeetingView } from "@/src/shared/api/meetings";
 import type { MeetingTalk } from "@/src/shared/api/meetingTalk";
 import type { AxisCard, Member } from "@/src/shared/api/team";
 import type { TypeRatio } from "@/src/shared/api/work";
-import { Button, Section, Skeleton, TextField } from "@wooo-jin/ui";
+import { Button, Section, Skeleton, TextField } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { SourceMark } from "@/src/shared/ui/SourceMark";

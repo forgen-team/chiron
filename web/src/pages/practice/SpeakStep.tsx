@@ -3,7 +3,7 @@ import { HoldNotice } from "@/src/pages/meetings/HoldNotice";
 import { ApiError } from "@/src/shared/api/client";
 import { findingsOf } from "@/src/shared/api/meetings";
 import type { RehearsalView, Turn } from "@/src/shared/api/rehearsals";
-import { Button, Section, Select, TextField } from "@wooo-jin/ui";
+import { Button, Section, Select, TextField } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { SwitchRow } from "@/src/shared/ui/SwitchRow";

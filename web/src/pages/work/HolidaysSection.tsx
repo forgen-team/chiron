@@ -4,7 +4,7 @@ import { errorMessage } from "@/src/shared/api/client";
 import { addHoliday, deleteHoliday, listHolidays, workKeys, type Holiday } from "@/src/shared/api/work";
 import { getLang, useT } from "@/src/shared/i18n";
 import { storedDay } from "@/src/shared/lib/format";
-import { Button, List, ListRow, Section, TextField, useToast } from "@wooo-jin/ui";
+import { Button, List, ListRow, Section, TextField, useToast } from "@forgen-team/ui";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { RowItem } from "@/src/shared/ui/RowItem";
 import { SaveError } from "@/src/shared/ui/SaveError";

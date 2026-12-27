@@ -1,5 +1,5 @@
 import { ApiError, errorMessage } from "@/src/shared/api/client";
-import { ErrorState, Skeleton } from "@wooo-jin/ui";
+import { ErrorState, Skeleton } from "@forgen-team/ui";
 import { getLang, tIn, useLang, useT, type Lang } from "@/src/shared/i18n";
 
 /** 화면 전체를 불러오는 동안 — 제목·본문·목록 모양 자리표시(aria-busy). */
@@ -25,7 +25,7 @@ interface LoadErrorProps {
   /** 404 일 때 보일 문구. 주면 404 는 다시 시도 없이 이 문구만(지워진 대상은 다시 불러도 없다). */
   notFound?: string;
   onRetry?: () => void;
-  /** @wooo-jin/ui ErrorState 에는 진행 표시·좁은 모양이 없어 쓰지 않는다(호출부 호환용). */
+  /** @forgen-team/ui ErrorState 에는 진행 표시·좁은 모양이 없어 쓰지 않는다(호출부 호환용). */
   retrying?: boolean;
   compact?: boolean;
 }

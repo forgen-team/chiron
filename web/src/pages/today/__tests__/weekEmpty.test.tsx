@@ -72,11 +72,11 @@ function stub(v: WeekView, slackOn = false) {
   });
 }
 
-/** 상단 탭 '이번 주'의 배지 숫자(없으면 null). */
+/** 상단 탭 '이번 주'의 배지 숫자(없으면 null). 키트 ui beta.54 부터 섹션 탭 숫자는 .fg-nav__count. */
 function tabBadge(): string | null {
   const nav = screen.getByRole("navigation", { name: "chiron 섹션" });
   const tab = within(nav).getByRole("link", { name: /^이번 주/ });
-  return tab.querySelector(".fg-tabs__count")?.textContent ?? null;
+  return tab.querySelector(".fg-nav__count")?.textContent ?? null;
 }
 
 /** 이번 주 화면에서 할 일로 보이는 줄: 챙길 사람 카드 · 끝나지 않은 오늘 1:1 · 약속 따라가기 · 내가 할 것 · 확인할 것. */

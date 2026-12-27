@@ -1,4 +1,4 @@
-import { Section } from "@wooo-jin/ui";
+import { Section } from "@forgen-team/ui";
 import type { WeekHeatCell, WeekView } from "@/src/shared/api/week";
 import { useT } from "@/src/shared/i18n";
 import { cn } from "@/src/shared/lib/cn";

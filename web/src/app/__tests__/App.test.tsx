@@ -27,6 +27,36 @@ describe("app skeleton", () => {
     expect([...nav.querySelectorAll("a")].map((a) => a.textContent)).toEqual(["이번 주", "1:1", "약속", "연결"]);
   });
 
+  // 키트 ui beta.54 AppFrame nav="top"(ADR 0027): 왼쪽은 팀 목록 자리라 옆 메뉴·서랍 없이 모든 폭에서 가로 구역 탭 한 줄.
+  it.each([["wide", true], ["narrow", false]])("%s: sections are one top tab row — no side menu, no drawer button", (_label, wide) => {
+    const prev = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: wide && query.includes("min-width"), media: query, onchange: null,
+      addListener: () => {}, removeListener: () => {}, addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => false,
+    })) as unknown as typeof window.matchMedia;
+    onTestFinished(() => { window.matchMedia = prev; });
+    renderAt("/oos");
+    const navs = screen.getAllByRole("navigation", { name: "chiron 섹션" });
+    expect(navs).toHaveLength(1);
+    expect(navs[0]).toHaveClass("fg-nav--top");
+    expect(within(navs[0]).getByRole("link", { name: "1:1" })).toHaveAttribute("aria-current", "page");
+    expect(document.querySelector(".fg-frame__side")).toBeNull();
+    expect(document.querySelector(".fg-frame__menu")).toBeNull();
+  });
+
+  // 키트 ui beta.55: 위쪽 구역 탭은 현재 탭을 보이게 할 때 탭 줄 scrollLeft 만 옮긴다 — scrollIntoView 로 문서가 세로로 밀리지 않는다.
+  it("moving between sections never calls scrollIntoView for the top tabs", async () => {
+    const calls: Element[] = [];
+    const prev = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element) { calls.push(this); };
+    onTestFinished(() => { Element.prototype.scrollIntoView = prev; });
+    renderAt("/");
+    const nav = screen.getByRole("navigation", { name: "chiron 섹션" });
+    fireEvent.click(within(nav).getByRole("link", { name: "1:1" }));
+    await waitFor(() => expect(within(nav).getByRole("link", { name: "1:1" })).toHaveAttribute("aria-current", "page"));
+    expect(calls.filter((el) => el.closest(".fg-nav"))).toEqual([]);
+  });
+
   it.each([
     ["/", "이번 주"],
     ["/oos", "1:1"],
@@ -105,7 +135,7 @@ describe("standalone frame width (점검 C3)", () => {
     expect(frameContentWidth("wide")).toBe("wide");
     expect(frameContentWidth("reading")).toBe("reading");
     expect(frameContentWidth("full")).toBe("full"); // 키트가 상한 없음(1600)으로 둔다
-    expect(frameContentWidth("split")).toBeUndefined(); // 목록+상세(1440)는 키트 width="today"
+    expect(frameContentWidth("split")).toBeUndefined(); // 목록+상세(split)는 키트 width="today"
     expect(frameContentWidth(null)).toBeUndefined();
   });
 
@@ -117,12 +147,12 @@ describe("standalone frame width (점검 C3)", () => {
     expect(container.querySelector(".fg-frame")).toHaveClass("fg-frame--content-default");
   });
 
-  it("section screens share one kind (split, 1440), so moving between sections does not jump", async () => {
+  it("section screens share one kind (split, no cap since kit C-8 rev. 4), so moving between sections does not jump", async () => {
     stubApi({ "GET /members": () => ({ members: [] }) });
     const { container } = renderAt("/members");
     await screen.findByRole("heading", { level: 1, name: "팀원" });
     await waitFor(() => expect(container.querySelector(".fg-frame")).toHaveClass("fg-frame--today"));
     expect(container.querySelector(".fg-frame")).not.toHaveAttribute("data-content-width");
-    expect(screen.getByRole("region", { name: "팀원" })).toHaveStyle({ maxWidth: "var(--today-max-width, 1440px)" });
+    expect(screen.getByRole("region", { name: "팀원" }).style.maxWidth).toBe("");
   });
 });

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { slashDay, kstSlashDay } from "@/src/pages/today/todayFormat";
 import { getReflect, reflectKeys, type ReflectHypothesis, type ReflectMeeting, type ReflectPolarity, type ReflectView } from "@/src/shared/api/reflect";
-import { Button, EmptyState, List, ListRow, ListSkeleton, Section } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, ListSkeleton, Section } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { Page } from "@/src/shared/ui/Page";

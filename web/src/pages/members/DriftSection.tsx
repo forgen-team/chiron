@@ -3,7 +3,7 @@ import { NotebookPen } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { driftKeys, getDrift, type Drift, type DriftChange } from "@/src/shared/api/drift";
 import { actOnSignal, getToday, todayKeys, type Signal, type SignalAction } from "@/src/shared/api/signals";
-import { IconButton, List, ListRow, Section, Skeleton, useToast } from "@wooo-jin/ui";
+import { IconButton, List, ListRow, Section, Skeleton, useToast } from "@forgen-team/ui";
 import { t as tNow, useT, type MessageKey } from "@/src/shared/i18n";
 import { LoadError } from "@/src/shared/ui/LoadState";
 import { RowMenu, type RowMenuItem } from "@/src/shared/ui/RowMenu";

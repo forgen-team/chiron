@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { SHELL_OWNED_VARS, scopeSelector } from "@wooo-jin/postcss-shadow-scope";
+import { SHELL_OWNED_VARS, scopeSelector } from "@forgen-team/postcss-shadow-scope";
 import { ROOT_SELECTOR } from "../scope";
 
-// Witems 빌드가 @wooo-jin/postcss-shadow-scope 에 { root: ROOT_SELECTOR } 로 넘길 때의 결과(vite.witems.config.ts).
+// Witems 빌드가 @forgen-team/postcss-shadow-scope 에 { root: ROOT_SELECTOR } 로 넘길 때의 결과(vite.witems.config.ts).
 describe("scopeSelector with the chiron root", () => {
   it.each([
     [":root", ".chiron-root"],

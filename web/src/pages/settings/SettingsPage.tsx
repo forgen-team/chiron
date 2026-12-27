@@ -1,4 +1,4 @@
-import { List, ListRow, Section } from "@wooo-jin/ui";
+import { List, ListRow, Section } from "@forgen-team/ui";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { Page } from "@/src/shared/ui/Page";
 import { ConnectionSources, OPEN_MARK } from "./Connections";

@@ -1,5 +1,5 @@
 import type { Outcome } from "@/src/shared/api/meetings";
-import { Checkbox, List, ListRow } from "@wooo-jin/ui";
+import { Checkbox, List, ListRow } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { KIND_SHORT } from "./labels";
 import { RowMenu } from "@/src/shared/ui/RowMenu";

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Button, ListSkeleton, Section, Select, TextField, useToast } from "@wooo-jin/ui";
+import { Button, ListSkeleton, Section, Select, TextField, useToast } from "@forgen-team/ui";
 import {
   addGrowthNote, deleteGrowthNote, getGrowth, growthKeys, setGrowthGoal, GROWTH_KINDS,
   type Growth, type GrowthItem, type GrowthKind,

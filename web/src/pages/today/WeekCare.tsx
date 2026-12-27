@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Badge, Button, Section, useToast } from "@wooo-jin/ui";
+import { Badge, Button, Section, useToast } from "@forgen-team/ui";
 import { errorMessage } from "@/src/shared/api/client";
 import { addGrowthNote, growthKeys } from "@/src/shared/api/growth";
 import { getSlackStatus, slackKeys } from "@/src/shared/api/slack";

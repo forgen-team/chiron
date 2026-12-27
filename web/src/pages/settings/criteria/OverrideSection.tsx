@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { deleteOverride, deleteWeight, setRule, setWeight, type RuleParams, type SignalSettings, type WeightSettings } from "@/src/shared/api/state";
 import type { Member } from "@/src/shared/api/team";
-import { Button, EmptyState, List, ListRow, Section, Select, TextField, useConfirm, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, List, ListRow, Section, Select, TextField, useConfirm, useToast } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { SwitchRow } from "@/src/shared/ui/SwitchRow";

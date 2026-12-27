@@ -5,7 +5,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { errorMessage } from "@/src/shared/api/client";
 import { actOnSignal, getToday, laterArchived, todayKeys, type Signal, type SignalAction, type TodayView } from "@/src/shared/api/signals";
 import { getWeek, weekKeys, weekShown, type WeekView } from "@/src/shared/api/week";
-import { Button, EmptyState, ErrorState, ListSkeleton, TodayColumns, useToast } from "@wooo-jin/ui";
+import { Button, EmptyState, ErrorState, ListSkeleton, TodayColumns, useToast } from "@forgen-team/ui";
 import { useDeleteMember } from "@/src/pages/members/useDeleteMember";
 import { useT, type MessageKey } from "@/src/shared/i18n";
 import { DemoHint } from "@/src/shared/ui/DemoHint";

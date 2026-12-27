@@ -3,7 +3,7 @@ import { useClaudeStatus } from "@/src/app/ClaudeStatusBanner";
 import { useMutation } from "@tanstack/react-query";
 import { makeFeedbackDraft, type DraftItem, type FeedbackDraft, type FeedbackKind } from "@/src/shared/api/feedbackDrafts";
 import type { AxisCard } from "@/src/shared/api/team";
-import { Badge, Button, Checkbox, EmptyState, InlineMessage, RadioGroup, Section, Select, Sheet, useToast } from "@wooo-jin/ui";
+import { Badge, Button, Checkbox, EmptyState, InlineMessage, RadioGroup, Section, Select, Sheet, useToast } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { touchLink } from "@/src/shared/ui/links";
 import { RouterLink } from "@/src/shared/ui/RouterLink";

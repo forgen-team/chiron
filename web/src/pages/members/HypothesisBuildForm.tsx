@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { AxisCard, HypothesisCreate, Polarity } from "@/src/shared/api/team";
-import { Button, Checkbox, Select, TextField } from "@wooo-jin/ui";
+import { Button, Checkbox, Select, TextField } from "@forgen-team/ui";
 import { useT } from "@/src/shared/i18n";
 import { quoted } from "@/src/shared/lib/quote";
 import { SaveError } from "@/src/shared/ui/SaveError";

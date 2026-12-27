@@ -20,7 +20,7 @@
 | Node.js·npm | 22(CI 와 같음) | 화면 빌드 |
 | macOS | 단독판의 기본 대상 — `make build` 가 universal 바이너리를 만듭니다(리눅스는 `make linux`) | 내 컴퓨터에서 실행 |
 | Claude Code CLI(`claude`) | 터미널에서 `claude` 를 한 번 실행해 로그인 | AI 가 필요한 곳(면담 기록에서 근거 후보 뽑기·연습·피드백 초안)에만. 없어도 나머지 화면과 `chiron --demo` 는 그대로 됩니다 |
-| 디자인 패키지 `@wooo-jin/*` | `web/vendor/` 에 들어 있음 | 화면 빌드 — 레지스트리 토큰 불필요 |
+| 디자인 패키지 `@forgen-team/*` | `web/vendor/` 에 들어 있음 | 화면 빌드 — 레지스트리 토큰 불필요 |
 
 ## 빠른 시작 (3단계)
 

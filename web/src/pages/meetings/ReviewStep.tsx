@@ -6,7 +6,7 @@ import { StateCandidateList } from "@/src/pages/state/StateCandidateList";
 import { ApiError, errorMessage } from "@/src/shared/api/client";
 import { meetingKeys, type Candidate, type Decision, type MeetingView } from "@/src/shared/api/meetings";
 import { useMediaQuery } from "@/src/shared/lib/useMediaQuery";
-import { Button, EmptyState, ListSkeleton, Section } from "@wooo-jin/ui";
+import { Button, EmptyState, ListSkeleton, Section } from "@forgen-team/ui";
 import { SaveError } from "@/src/shared/ui/SaveError";
 import { useT } from "@/src/shared/i18n";
 import { CandidateCard, CandidateStack } from "./CandidateCard";

@@ -41,7 +41,7 @@ witems-web:
 	cd web && npm run build:witems
 	@# CSS imported from components would be injected into the shell's <head>, outside the Shadow DOM.
 	@if ls $(WITEMS_DIST)/assets/*.css >/dev/null 2>&1; then echo "witems-web: stray CSS files (import CSS in styles/globals.css instead):"; ls $(WITEMS_DIST)/assets/*.css; exit 1; fi
-	@# The shell owns the design tokens (@wooo-jin/tokens, incl. the accent): the inline sheet must not redeclare them (@wooo-jin/postcss-shadow-scope in vite.witems.config.ts).
+	@# The shell owns the design tokens (@forgen-team/tokens, incl. the accent): the inline sheet must not redeclare them (@forgen-team/postcss-shadow-scope in vite.witems.config.ts).
 	@if grep -lE -e '--color-(bg|accent|text|border)[a-z-]*:' -e '--(radius|shadow|font)-[a-z-]+:' $(WITEMS_DIST)/assets/*.js; then echo "witems-web: design-token declarations in the Witems build (the shell provides them)"; exit 1; fi
 	@if grep -liE '#(f97316|ea580c|c2410c|fb923c|fff1e6|2a1708)' $(WITEMS_DIST)/assets/*.js; then echo "witems-web: standalone orange accent in the Witems build"; exit 1; fi
 
