@@ -44,6 +44,19 @@ describe("app skeleton", () => {
     expect(document.querySelector(".fg-frame__menu")).toBeNull();
   });
 
+  // 키트 ui beta.55: 위쪽 구역 탭은 현재 탭을 보이게 할 때 탭 줄 scrollLeft 만 옮긴다 — scrollIntoView 로 문서가 세로로 밀리지 않는다.
+  it("moving between sections never calls scrollIntoView for the top tabs", async () => {
+    const calls: Element[] = [];
+    const prev = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element) { calls.push(this); };
+    onTestFinished(() => { Element.prototype.scrollIntoView = prev; });
+    renderAt("/");
+    const nav = screen.getByRole("navigation", { name: "chiron 섹션" });
+    fireEvent.click(within(nav).getByRole("link", { name: "1:1" }));
+    await waitFor(() => expect(within(nav).getByRole("link", { name: "1:1" })).toHaveAttribute("aria-current", "page"));
+    expect(calls.filter((el) => el.closest(".fg-nav"))).toEqual([]);
+  });
+
   it.each([
     ["/", "이번 주"],
     ["/oos", "1:1"],
