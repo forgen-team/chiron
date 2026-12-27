@@ -36,7 +36,8 @@ export function frameContentWidth(width: ScreenWidth | null): AppFrameProps["con
 }
 
 /**
- * 단독판 틀 = 키트 AppFrame("단독판 (AppFrame)"): 상단 바(chiron · ⌘K) → 구역 탭(이번 주·1:1·연결, 이번 주 = 처리할 것 배지) → 왼쪽 팀 목록 + 본문.
+ * 단독판 틀 = 키트 AppFrame("단독판 (AppFrame)"): 상단 바(chiron · ⌘K) → 구역 탭(이번 주·1:1·약속·연결, 이번 주 = 처리할 것 배지) → 왼쪽 팀 목록 + 본문.
+ * nav="top"(ui beta.54, ADR 0027 · policy/20 §2 개정 6): 화면마다 왼쪽 팀 목록을 쓰므로 옆 메뉴·서랍 대신 모든 폭에서 가로 구역 탭.
  * 섹션 화면(split)은 width "today"(1440)로 머리·배너·열이 같은 자리에서 멈춘다. ⌘K 팔레트는 AppFrame 이 건다(앱이 따로 두지 않음).
  * 페이지 동작·"설정"은 화면 머리줄(PageHeader)이 그린다. 기록 시트(?record=)는 어느 화면에서나 같은 하나.
  */
@@ -56,7 +57,7 @@ export function AppShell() {
   useScrollMemory(windowScroller, true);
   const sections = NAV_ITEMS.map((item) => ({ value: item.to, label: t(item.label), href: item.to, count: item.to === "/" && badge > 0 ? badge : undefined }));
   return (
-    <AppFrame brand={{ name: "chiron", href: "/" }} sections={sections} sectionsLabel={t("app.frame.sections", { name: "chiron" })}
+    <AppFrame nav="top" brand={{ name: "chiron", href: "/" }} sections={sections} sectionsLabel={t("app.frame.sections", { name: "chiron" })}
       current={currentSection(pathname)} commands={commands}
       width={pageWidth === "split" ? "today" : "default"} contentWidth={frameContentWidth(pageWidth)}>
       <div className="flex flex-col gap-4">

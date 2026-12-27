@@ -27,6 +27,23 @@ describe("app skeleton", () => {
     expect([...nav.querySelectorAll("a")].map((a) => a.textContent)).toEqual(["이번 주", "1:1", "약속", "연결"]);
   });
 
+  // 키트 ui beta.54 AppFrame nav="top"(ADR 0027): 왼쪽은 팀 목록 자리라 옆 메뉴·서랍 없이 모든 폭에서 가로 구역 탭 한 줄.
+  it.each([["wide", true], ["narrow", false]])("%s: sections are one top tab row — no side menu, no drawer button", (_label, wide) => {
+    const prev = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: wide && query.includes("min-width"), media: query, onchange: null,
+      addListener: () => {}, removeListener: () => {}, addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => false,
+    })) as unknown as typeof window.matchMedia;
+    onTestFinished(() => { window.matchMedia = prev; });
+    renderAt("/oos");
+    const navs = screen.getAllByRole("navigation", { name: "chiron 섹션" });
+    expect(navs).toHaveLength(1);
+    expect(navs[0]).toHaveClass("fg-nav--top");
+    expect(within(navs[0]).getByRole("link", { name: "1:1" })).toHaveAttribute("aria-current", "page");
+    expect(document.querySelector(".fg-frame__side")).toBeNull();
+    expect(document.querySelector(".fg-frame__menu")).toBeNull();
+  });
+
   it.each([
     ["/", "이번 주"],
     ["/oos", "1:1"],
